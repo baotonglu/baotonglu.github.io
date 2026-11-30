@@ -5,8 +5,8 @@ Systems for AI. No build step or external runtime dependencies are required.
 
 ## Editing
 
-- `index.html`: short introduction, profile links, and research internships.
-- `about.html`: biography, academic background, and awards.
+- `index.html`: introduction, profile links, research internships, biography,
+  academic background, and awards.
 - `research.html`: research directions and landscape illustration.
 - `publications.html`: selected publications.
 - `service.html`: academic service.
