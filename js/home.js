@@ -86,27 +86,40 @@ if (heroCanvas) {
       heroCanvas.height = Math.max(1, Math.floor(height * dpr));
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      // Deterministic-feeling sparse ambient field stars with gentle drift
-      const count = Math.min(34, Math.max(16, Math.floor((width * height) / 34000)));
-      ambientStars = Array.from({ length: count }, (_, idx) => {
-        const s1 = Math.sin(idx * 127.1 + 311.7) * 43758.5453;
-        const s2 = Math.sin(idx * 269.5 + 183.3) * 43758.5453;
-        const angle = ((idx * 1.6180339) % 1) * Math.PI * 2;
-        return {
-          x: (s1 - Math.floor(s1)) * width,
-          y: (s2 - Math.floor(s2)) * height,
-          vx: Math.cos(angle) * 0.12,
-          vy: Math.sin(angle) * 0.12,
-          r: 0.7 + (idx % 3) * 0.25,
-          phase: idx * 0.9,
-        };
-      });
+      // Evenly distributed ambient field stars (jittered grid) so there are no messy clumps
+      const target = Math.min(72, Math.max(32, Math.floor((width * height) / 13500)));
+      const cols = Math.max(6, Math.round(Math.sqrt((target * width) / Math.max(1, height))));
+      const rows = Math.max(4, Math.round(target / cols));
+      const cellW = width / cols;
+      const cellH = height / rows;
+      ambientStars = [];
+      let idx = 0;
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          const s1 = Math.sin(idx * 127.1 + 311.7) * 43758.5453;
+          const s2 = Math.sin(idx * 269.5 + 183.3) * 43758.5453;
+          const jx = 0.15 + (s1 - Math.floor(s1)) * 0.7;
+          const jy = 0.15 + (s2 - Math.floor(s2)) * 0.7;
+          const angle = ((idx * 1.6180339) % 1) * Math.PI * 2;
+          ambientStars.push({
+            x: (c + jx) * cellW,
+            y: (r + jy) * cellH,
+            vx: Math.cos(angle) * 0.11,
+            vy: Math.sin(angle) * 0.11,
+            r: 0.65 + (idx % 3) * 0.2,
+            phase: idx * 0.75,
+          });
+          idx++;
+        }
+      }
     };
 
     const draw = (t) => {
       ctx.clearRect(0, 0, width, height);
 
-      // 1. Faint background stars + interactive cursor lines
+      // 1. Ambient field stars: ultra-subtle at rest, locally awakened around cursor
+      const activeAmbient = [];
+      const cursorRadius = 175;
       for (let i = 0; i < ambientStars.length; i++) {
         const s = ambientStars[i];
         if (!reducedMotion.matches) {
@@ -118,9 +131,10 @@ if (heroCanvas) {
         let boost = 0;
         if (pointer.active) {
           const pd = Math.hypot(s.x - pointer.x, s.y - pointer.y);
-          if (pd < 155) {
-            boost = 1 - pd / 155;
-            ctx.strokeStyle = `rgba(125, 211, 252, ${(boost * 0.28).toFixed(3)})`;
+          if (pd < cursorRadius) {
+            boost = 1 - pd / cursorRadius;
+            activeAmbient.push({ s, boost });
+            ctx.strokeStyle = `rgba(125, 211, 252, ${(boost * 0.3).toFixed(3)})`;
             ctx.lineWidth = 0.8;
             ctx.beginPath();
             ctx.moveTo(s.x, s.y);
@@ -128,11 +142,34 @@ if (heroCanvas) {
             ctx.stroke();
           }
         }
-        const twinkle = reducedMotion.matches ? 0.22 : 0.16 + 0.12 * Math.sin(t * 0.0012 + s.phase);
-        ctx.fillStyle = `rgba(186, 230, 253, ${Math.min(0.9, twinkle + boost * 0.55).toFixed(3)})`;
+        const twinkle = reducedMotion.matches ? 0.16 : 0.11 + 0.09 * Math.sin(t * 0.0012 + s.phase);
+        ctx.fillStyle = `rgba(186, 230, 253, ${Math.min(0.92, twinkle + boost * 0.65).toFixed(3)})`;
         ctx.beginPath();
-        ctx.arc(s.x, s.y, s.r + boost * 0.7, 0, Math.PI * 2);
+        ctx.arc(s.x, s.y, s.r + boost * 0.85, 0, Math.PI * 2);
         ctx.fill();
+      }
+
+      // Subtle local mesh only among cursor-awakened stars (keeps rest of sky spotless)
+      if (activeAmbient.length > 1) {
+        const pairMax = 115;
+        for (let i = 0; i < activeAmbient.length; i++) {
+          const a = activeAmbient[i];
+          for (let j = i + 1; j < activeAmbient.length; j++) {
+            const b = activeAmbient[j];
+            const d = Math.hypot(a.s.x - b.s.x, a.s.y - b.s.y);
+            if (d < pairMax) {
+              const strength = (1 - d / pairMax) * Math.min(a.boost, b.boost);
+              if (strength > 0.04) {
+                ctx.strokeStyle = `rgba(56, 189, 248, ${(strength * 0.28).toFixed(3)})`;
+                ctx.lineWidth = 0.7;
+                ctx.beginPath();
+                ctx.moveTo(a.s.x, a.s.y);
+                ctx.lineTo(b.s.x, b.s.y);
+                ctx.stroke();
+              }
+            }
+          }
+        }
       }
 
       // Compute projected points and hover proximity per constellation
