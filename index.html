@@ -4,48 +4,65 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Baotong Lu, Senior Researcher at Microsoft Research Asia. Research in AI for Systems and Systems for AI, efficient LLM inference, agentic AI, and database systems.">
-  <meta name="theme-color" content="#f6f3ed">
+  <meta name="theme-color" content="#070a0f">
   <title>Baotong Lu | AI &amp; Systems</title>
   <link rel="icon" href="photos/mark.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/home.css">
+  <script src="js/home.js" defer></script>
 </head>
-<body>
+<body class="home-page">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
-    <a class="wordmark" href="index.html" aria-label="Baotong Lu, home" aria-current="page">Baotong Lu<span class="wordmark-dot" aria-hidden="true"></span></a>
-    <nav aria-label="Main navigation">
-      <a href="research.html">Research</a>
-      <a href="publications.html">Publications</a>
-      <a href="service.html">Service</a>
-    </nav>
-    <a class="header-contact" href="mailto:baotonglu@microsoft.com">Get in touch <span aria-hidden="true">&#8599;</span></a>
+    <div class="header-inner">
+      <a class="wordmark" href="index.html" aria-label="Baotong Lu, home" aria-current="page">Baotong Lu<span class="wordmark-dot" aria-hidden="true"></span></a>
+      <nav aria-label="Main navigation">
+        <a href="research.html">Research</a>
+        <a href="publications.html">Publications</a>
+        <a href="service.html">Service</a>
+      </nav>
+      <a class="header-contact" href="mailto:baotonglu@microsoft.com">Get in touch <span aria-hidden="true">&#8599;</span></a>
+    </div>
   </header>
 
   <main id="main">
-    <section class="hero page-width" id="home" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <p class="eyebrow">Research at the intersection of AI and systems</p>
-        <h1 id="hero-title">Baotong Lu</h1>
-        <p class="hero-focus">AI for Systems. Systems for AI.</p>
-        <p class="hero-role">Senior Researcher at Microsoft Research Asia</p>
-        <p class="hero-intro">I explore how advances in systems can enable better AI, and how advances in AI can reshape the way we build and operate systems.</p>
-        <div class="hero-links">
-          <a href="https://scholar.google.com/citations?user=qLj942EAAAAJ&amp;hl=en">Google Scholar <span aria-hidden="true">&#8599;</span></a>
-          <a href="https://github.com/baotonglu">GitHub <span aria-hidden="true">&#8599;</span></a>
-          <a href="mailto:baotonglu@microsoft.com">Work email <span aria-hidden="true">&#8599;</span></a>
-          <a href="mailto:lubaotong22@gmail.com">Personal email <span aria-hidden="true">&#8599;</span></a>
+    <section class="hero hero-home" id="home" aria-labelledby="hero-title">
+      <canvas class="hero-canvas" id="hero-canvas" aria-hidden="true"></canvas>
+      <div class="page-width hero-layout">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span>Research at the intersection of AI and systems</p>
+          <h1 id="hero-title">Baotong Lu</h1>
+          <p class="hero-focus">AI for Systems. Systems for AI.</p>
+          <p class="hero-role">Senior Researcher at Microsoft Research Asia</p>
+          <p class="hero-intro">I explore how advances in systems can enable better AI, and how advances in AI can reshape the way we build and operate systems.</p>
+          <div class="hero-links">
+            <a class="link-chip" href="https://scholar.google.com/citations?user=qLj942EAAAAJ&amp;hl=en">Google Scholar <span aria-hidden="true">&#8599;</span></a>
+            <a class="link-chip" href="https://github.com/baotonglu">GitHub <span aria-hidden="true">&#8599;</span></a>
+            <a class="link-chip" href="mailto:baotonglu@microsoft.com">Work email <span aria-hidden="true">&#8599;</span></a>
+            <a class="link-chip" href="mailto:lubaotong22@gmail.com">Personal email <span aria-hidden="true">&#8599;</span></a>
+          </div>
+          <aside class="intern-note">
+            <div class="intern-header">
+              <span class="intern-badge"><span class="pulse-dot" aria-hidden="true"></span>OPEN</span>
+              <strong>Research internships</strong>
+            </div>
+            <p><span class="intern-highlight">I am seeking research interns interested in AI and systems.</span> <a href="mailto:baotonglu@microsoft.com">Get in touch by email <span aria-hidden="true">&#8599;</span></a></p>
+          </aside>
         </div>
-        <aside class="intern-note"><p><strong>Research internships</strong><mark class="intern-highlight">I am seeking research interns interested in AI and systems.</mark> <a href="mailto:baotonglu@microsoft.com">Get in touch by email <span aria-hidden="true">&#8599;</span></a></p></aside>
+        <figure class="hero-portrait">
+          <div class="portrait-frame">
+            <img src="photos/portrait.jpg" alt="Portrait of Baotong Lu" width="260" height="318">
+          </div>
+          <figcaption class="portrait-meta mono">
+            <span>MSRA · Systems &amp; Networking</span>
+          </figcaption>
+        </figure>
       </div>
     </section>
 
     <section class="section page-width about-section" id="about" aria-labelledby="about-title">
       <div class="section-heading reading-width"><h2 id="about-title">About</h2></div>
       <div class="about-grid reading-width">
-        <div class="portrait-block">
-          <img src="photos/jeff.jpg" alt="Portrait of Baotong Lu" width="150" height="184">
-        </div>
         <div class="about-copy">
           <p>I am a Senior Researcher in the <a href="https://www.microsoft.com/en-us/research/group/systems-and-networking-research-group-asia/">Systems and Networking Research Group</a> at <a href="https://www.microsoft.com/en-us/research/lab/microsoft-research-asia/">Microsoft Research Asia</a>.</p>
           <p>I received my PhD from The Chinese University of Hong Kong in 2023 and visited Simon Fraser University in 2019 and 2023. My research spans machine learning systems and database management systems, with a focus on emerging applications and hardware.</p>
