@@ -8,14 +8,14 @@
 
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-  const VENUE_STYLE = {
-    vldb:     { color: "#f43f5e", glow: "rgba(244, 63, 94, 0.45)",  badge: "V",   label: "VLDB" },
-    sigmod:   { color: "#3b82f6", glow: "rgba(59, 130, 246, 0.45)", badge: "S",   label: "SIGMOD" },
-    neurips:  { color: "#a78bfa", glow: "rgba(167, 139, 250, 0.45)",badge: "N",   label: "NeurIPS" },
-    emnlp:    { color: "#34d399", glow: "rgba(52, 211, 153, 0.45)", badge: "E",   label: "EMNLP" },
-    ppopp:    { color: "#f59e0b", glow: "rgba(245, 158, 11, 0.45)", badge: "P",   label: "PPoPP" },
-    aaai:     { color: "#818cf8", glow: "rgba(129, 140, 248, 0.45)",badge: "A",   label: "AAAI" },
-    preprint: { color: "#38bdf8", glow: "rgba(56, 189, 248, 0.45)", badge: "arX", label: "Preprint" },
+  const VENUE_LABEL = {
+    vldb: "VLDB",
+    sigmod: "SIGMOD",
+    neurips: "NeurIPS",
+    emnlp: "EMNLP",
+    ppopp: "PPoPP",
+    aaai: "AAAI",
+    preprint: "Preprint",
   };
 
   // World coordinate system: 1000 x 520
@@ -23,10 +23,10 @@
   const WORLD_H = 520;
 
   const CLUSTERS = {
-    agent:  { name: "AGENTIC AI & MEMORY", cx: 235, cy: 155, rx: 145, ry: 95,  tint: "rgba(52, 211, 153, 0.08)" },
-    llm:    { name: "LONG-CONTEXT LLM",    cx: 545, cy: 160, rx: 155, ry: 95,  tint: "rgba(167, 139, 250, 0.09)" },
-    vector: { name: "VECTOR & ML SYSTEMS", cx: 765, cy: 365, rx: 175, ry: 105, tint: "rgba(56, 189, 248, 0.08)" },
-    db:     { name: "DATABASE & MEMORY",   cx: 270, cy: 375, rx: 185, ry: 100, tint: "rgba(244, 63, 94, 0.08)" },
+    agent:  { name: "AGENTIC AI & MEMORY", cx: 235, cy: 155, rx: 145, ry: 95 },
+    llm:    { name: "LONG-CONTEXT LLM",    cx: 545, cy: 160, rx: 155, ry: 95 },
+    vector: { name: "VECTOR & ML SYSTEMS", cx: 765, cy: 365, rx: 175, ry: 105 },
+    db:     { name: "DATABASE & MEMORY",   cx: 270, cy: 375, rx: 185, ry: 100 },
   };
 
   // Hand-tuned star positions within each cluster for crisp constellation geometry
@@ -89,7 +89,7 @@
       short: el.dataset.short || id,
       topic: el.dataset.topic || "db",
       venueKey: el.dataset.venue || "preprint",
-      venueText: venueEl ? venueEl.textContent.replace(/^(arX|V|S|N|E|P|A)/, "").trim() : "",
+      venueText: venueEl ? venueEl.textContent.trim() : "",
       year: el.dataset.year || "",
       award: el.dataset.award === "1",
       title: link ? link.textContent.trim() : "",
@@ -170,9 +170,8 @@
   const showInspector = (node) => {
     if (!inspector || !node) return;
     selectedId = node.id;
-    const vs = VENUE_STYLE[node.venueKey] || VENUE_STYLE.preprint;
     inspVenue.className = `pub-venue venue-${node.venueKey}`;
-    inspVenue.innerHTML = `<span class="venue-mark" aria-hidden="true">${vs.badge}</span>${node.venueText}`;
+    inspVenue.innerHTML = `<span class="venue-dot" aria-hidden="true"></span>${node.venueText}`;
     inspTitle.textContent = node.title;
     inspAuthors.textContent = node.authors;
     if (node.note) {
@@ -366,9 +365,9 @@
       const ry = cl.ry * s;
 
       ctx.save();
-      ctx.globalAlpha = dimmed ? 0.25 : 1;
+      ctx.globalAlpha = dimmed ? 0.22 : 1;
       const grad = ctx.createRadialGradient(c.x, c.y, 0, c.x, c.y, Math.max(rx, ry));
-      grad.addColorStop(0, cl.tint);
+      grad.addColorStop(0, activeTopic === key ? "rgba(56, 189, 248, 0.1)" : "rgba(56, 189, 248, 0.055)");
       grad.addColorStop(1, "rgba(7, 10, 15, 0)");
       ctx.fillStyle = grad;
       ctx.beginPath();
@@ -377,7 +376,7 @@
 
       // Cluster title
       ctx.font = `500 ${Math.max(10, Math.min(12, 10.5 * Math.sqrt(cam.zoom)))}px "SFMono-Regular", Consolas, monospace`;
-      ctx.fillStyle = activeTopic === key ? "rgba(125, 211, 252, 0.9)" : "rgba(148, 163, 184, 0.52)";
+      ctx.fillStyle = activeTopic === key ? "rgba(186, 230, 253, 0.92)" : "rgba(148, 163, 184, 0.56)";
       ctx.textAlign = "center";
       ctx.fillText(cl.name, c.x, c.y - ry * 0.78);
       ctx.restore();
@@ -397,9 +396,9 @@
       ctx.save();
       if (dashed) ctx.setLineDash([4, 5]);
       ctx.strokeStyle = isHighlighted
-        ? "rgba(125, 211, 252, 0.72)"
+        ? "rgba(186, 230, 253, 0.78)"
         : inTopic
-          ? "rgba(125, 211, 252, 0.2)"
+          ? "rgba(125, 211, 252, 0.22)"
           : "rgba(148, 163, 184, 0.06)";
       ctx.lineWidth = isHighlighted ? 1.4 : 0.9;
       ctx.beginPath();
@@ -409,53 +408,64 @@
       ctx.restore();
     }
 
-    // 4. Paper stars + venue colors + labels
+    // 4. Monochrome ice-blue & silver-white paper stars
     for (const n of nodes) {
       const p = worldToScreen(n.x, n.y);
-      const vs = VENUE_STYLE[n.venueKey] || VENUE_STYLE.preprint;
+      const venueLabel = VENUE_LABEL[n.venueKey] || "Preprint";
+      const isPreprint = n.venueKey === "preprint";
       const isHovered = hoveredId === n.id;
       const isSelected = selectedId === n.id;
       const isActive = isHovered || isSelected;
       const dimmed = activeTopic !== "all" && n.topic !== activeTopic && !isActive;
 
-      const breathe = reducedMotion.matches ? 0 : Math.sin(t * 0.002 + n.phase) * 0.5;
-      const r = (n.award ? 6.2 : 4.8) * Math.min(1.25, Math.sqrt(cam.zoom)) + (isActive ? 2.2 : 0);
+      const breathe = reducedMotion.matches ? 0 : Math.sin(t * 0.002 + n.phase) * 0.45;
+      const r = (n.award ? 5.8 : isPreprint ? 4.4 : 4.7) * Math.min(1.25, Math.sqrt(cam.zoom)) + (isActive ? 2.0 : 0);
 
       ctx.save();
-      ctx.globalAlpha = dimmed ? 0.22 : 1;
+      ctx.globalAlpha = dimmed ? 0.2 : 1;
 
-      // Halo glow
-      const haloR = r * (isActive ? 4.4 : 3.0) + breathe;
+      // Ice-blue halo glow
+      const haloR = r * (isActive ? 4.4 : n.award ? 3.8 : 2.8) + breathe;
       const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, haloR);
-      grad.addColorStop(0, vs.glow);
+      grad.addColorStop(0, n.award ? "rgba(224, 242, 254, 0.46)" : isPreprint ? "rgba(56, 189, 248, 0.24)" : "rgba(56, 189, 248, 0.4)");
       grad.addColorStop(1, "rgba(7, 10, 15, 0)");
       ctx.fillStyle = grad;
       ctx.beginPath();
       ctx.arc(p.x, p.y, haloR, 0, Math.PI * 2);
       ctx.fill();
 
-      // Award ring or active selection ring
+      // Award double-ring or active selection ring
       if (n.award || isActive) {
-        ctx.strokeStyle = isActive ? "#e0f2fe" : vs.color;
-        ctx.lineWidth = isActive ? 1.5 : 1;
+        ctx.strokeStyle = isActive ? "#ffffff" : "rgba(224, 242, 254, 0.72)";
+        ctx.lineWidth = isActive ? 1.4 : 1.05;
         ctx.beginPath();
-        ctx.arc(p.x, p.y, r + 4, 0, Math.PI * 2);
+        ctx.arc(p.x, p.y, r + 4.2, 0, Math.PI * 2);
         ctx.stroke();
       }
 
-      // Star core
-      ctx.fillStyle = vs.color;
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
-      ctx.fill();
+      if (isPreprint) {
+        // Hollow ice-blue ring for preprints
+        ctx.fillStyle = "#080d15";
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = isActive ? "#e0f2fe" : "#7dd3fc";
+        ctx.lineWidth = 1.6;
+        ctx.stroke();
+      } else {
+        // Solid luminous ice-blue / silver star for published papers
+        ctx.fillStyle = n.award ? "#e0f2fe" : "#38bdf8";
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
+        ctx.fill();
 
-      // Bright inner highlight
-      ctx.fillStyle = "rgba(255, 255, 255, 0.78)";
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, r * 0.38, 0, Math.PI * 2);
-      ctx.fill();
+        ctx.fillStyle = "#ffffff";
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, r * 0.42, 0, Math.PI * 2);
+        ctx.fill();
+      }
 
-      // Paper short label + year
+      // Paper short label + venue/year
       const fontSize = Math.max(11, Math.min(13.5, 11.5 * Math.sqrt(cam.zoom)));
       ctx.font = `${isActive ? "600" : "500"} ${fontSize}px "Inter", Arial, sans-serif`;
       ctx.textAlign = "center";
@@ -463,8 +473,8 @@
       ctx.fillText(n.short, p.x, p.y + r + 15);
 
       ctx.font = `400 10px "SFMono-Regular", Consolas, monospace`;
-      ctx.fillStyle = isActive ? vs.color : "rgba(148, 163, 184, 0.72)";
-      ctx.fillText(`${vs.label} ${n.year}`, p.x, p.y + r + 27);
+      ctx.fillStyle = isActive ? "#7dd3fc" : "rgba(148, 163, 184, 0.68)";
+      ctx.fillText(`${venueLabel} ${n.year}`, p.x, p.y + r + 27);
 
       ctx.restore();
     }
