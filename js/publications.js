@@ -12,6 +12,7 @@
     vldb: "VLDB",
     sigmod: "SIGMOD",
     neurips: "NeurIPS",
+    iclr: "ICLR",
     emnlp: "EMNLP",
     ppopp: "PPoPP",
     aaai: "AAAI",
@@ -39,6 +40,7 @@
     spin:      { x: 618, y: 122 },
     retroinfer:{ x: 548, y: 182 },
     retrieval: { x: 465, y: 142 },
+    scale:     { x: 654, y: 190 },
     // Vector & ML Systems
     aker:      { x: 675, y: 325 },
     rdma:      { x: 785, y: 318 },
@@ -59,6 +61,7 @@
     ["mage", "dualspec", false],
     ["retrieval", "retroinfer", false],
     ["retroinfer", "spin", false],
+    ["spin", "scale", false],
     ["aker", "rdma", false],
     ["rdma", "attr", false],
     ["aker", "sgdrc", false],

@@ -636,6 +636,7 @@ h2, .page-title {
 .venue-vldb .venue-dot { background: #d46a7a; }
 .venue-sigmod .venue-dot { background: #6b9fd8; }
 .venue-neurips .venue-dot { background: #9b8ec9; }
+.venue-iclr .venue-dot { background: #7db8be; }
 .venue-emnlp .venue-dot { background: #60b39b; }
 .venue-ppopp .venue-dot { background: #c9a165; }
 .venue-aaai .venue-dot { background: #8895cc; }
