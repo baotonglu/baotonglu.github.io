@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Baotong Lu's research in AI for Systems and Systems for AI.">
-  <meta name="theme-color" content="#070a0f">
+  <meta name="theme-color" content="#fafaf8">
   <title>Research | Baotong Lu</title>
   <link rel="icon" href="photos/mark.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
@@ -12,28 +12,27 @@
   <script src="js/home.js" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header">
-    <div class="header-inner">
-      <a class="wordmark" href="index.html" aria-label="Baotong Lu, home">Baotong Lu<span class="wordmark-dot" aria-hidden="true"></span></a>
-      <nav aria-label="Main navigation">
-        <a href="research.html" aria-current="page">Research</a>
-        <a href="publications.html">Publications</a>
-        <a href="service.html">Service</a>
-      </nav>
-      <a class="header-contact" href="mailto:baotonglu@microsoft.com">Get in touch <span aria-hidden="true">&#8599;</span></a>
-    </div>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <nav aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="research.html" aria-current="page">Research</a>
+      <a href="publications.html">Publications</a>
+      <a href="service.html">Service</a>
+    </nav>
+    <a class="contact" href="mailto:baotonglu@microsoft.com">baotonglu@microsoft.com <span aria-hidden="true">&#8599;</span></a>
   </header>
 
   <main id="main">
-    <section class="hero page-width" id="research" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <p class="eyebrow">Systems for AI &amp; AI for Systems</p>
-        <h1 id="hero-title">Research</h1>
-        <p class="hero-focus">From AI infrastructure to AI-native systems research.</p>
-        <p class="hero-intro">My work follows two complementary threads: building the memory, storage, and runtime foundations that scale long-context LLMs and agents, and rethinking how we conduct systems research and build complex systems in the AI era.</p>
-      </div>
-      <figure class="hero-figure" aria-labelledby="landscape-caption">
+    <div class="page-heading" id="research">
+      <h1>Research</h1>
+      <a href="#systems-for-ai">Systems for AI &#8595;</a>
+      <a href="#ai-for-systems">AI for Systems &#8595;</a>
+    </div>
+    <section class="direction" id="systems-for-ai" aria-labelledby="systems-title">
+      <h2 id="systems-title">Systems for AI</h2>
+      <p>I study how language models and agents can retrieve the information they need as their context and experience grow.</p>
+      <figure aria-labelledby="landscape-caption">
         <div class="landscape-stages" aria-hidden="true">
           <div>Long-context inference<span>Sparse access</span></div>
           <div>Hierarchical memory<span>Storage &amp; retrieval</span></div>
@@ -44,14 +43,12 @@
             <title id="landscape-title">From context to memory to more capable agents</title>
             <desc id="landscape-desc">A conceptual map of three related research directions. Sparse access selects from a large context; a hierarchy of memory tiers connects storage and computation; capability specialists contribute to an evolving agent memory program.</desc>
             <defs>
-              <pattern id="landscape-grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0 H0 V32" fill="none" stroke="rgba(148,163,184,0.12)" stroke-width=".6"/></pattern>
-              <pattern id="context-cells" width="25" height="25" patternUnits="userSpaceOnUse"><rect x="4" y="4" width="15" height="15" rx="2" fill="#0f1726" stroke="rgba(125,211,252,0.28)" stroke-width=".7"/></pattern>
-              <pattern id="memory-cells" width="24" height="26" patternUnits="userSpaceOnUse"><path d="M0 0 V26" stroke="rgba(125,211,252,0.22)" stroke-width=".7"/></pattern>
+              <pattern id="context-cells" width="25" height="25" patternUnits="userSpaceOnUse"><rect class="context-cell" x="4" y="4" width="15" height="15" rx="2"/></pattern>
+              <pattern id="memory-cells" width="24" height="26" patternUnits="userSpaceOnUse"><path d="M0 0 V26" stroke="#8fa5b4"/></pattern>
               <linearGradient id="landscape-fade"><stop offset="0" stop-color="white" stop-opacity="0"/><stop offset=".08" stop-color="white"/><stop offset=".92" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient>
               <mask id="landscape-mask"><rect width="1200" height="370" fill="url(#landscape-fade)"/></mask>
             </defs>
             <g mask="url(#landscape-mask)">
-              <rect width="1200" height="370" fill="url(#landscape-grid)"/>
               <g class="landscape-traces">
                 <path d="M0 96 C55 96 45 115 75 115 M0 128 C55 128 45 140 75 140 M0 160 H75 M0 192 C55 192 45 190 75 190 M0 224 C55 224 45 215 75 215 M0 256 C55 256 45 240 75 240"/>
                 <path d="M225 115 C270 115 255 157 303 157 M225 140 C265 140 270 170 303 170 M225 165 H303 M225 190 H303 M225 215 C270 215 270 198 303 198 M225 240 C270 240 260 211 303 211"/>
@@ -63,7 +60,7 @@
               <rect x="75" y="100" width="150" height="150" fill="url(#context-cells)"/>
               <g class="selected-cells"><rect x="104" y="104" width="15" height="15" rx="2"/><rect x="179" y="129" width="15" height="15" rx="2"/><rect x="129" y="179" width="15" height="15" rx="2"/><rect x="204" y="204" width="15" height="15" rx="2"/><rect x="79" y="229" width="15" height="15" rx="2"/></g>
               <rect class="query-gate" x="303" y="144" width="46" height="80" rx="3"/>
-              <path d="M314 164 H338 M314 184 H338 M314 204 H338" stroke="#7dd3fc" stroke-width="1.5"/>
+              <path d="M314 164 H338 M314 184 H338 M314 204 H338" class="trace"/>
               <g class="memory-tiers">
                 <rect x="505" y="104" width="190" height="42" rx="2"/>
                 <rect x="470" y="167" width="260" height="58" rx="2"/>
@@ -77,7 +74,7 @@
               <rect class="memory-active" x="528" y="265" width="24" height="26" rx="1"/>
               <g class="landscape-specialists"><circle cx="918" cy="88" r="17"/><circle cx="918" cy="184" r="17"/><circle cx="918" cy="280" r="17"/></g>
               <path class="agent-program" d="M1008 157 L1035 184 L1008 211 L981 184 Z"/>
-              <path d="M1000 184 H1016 M1008 176 V192" stroke="#070a0f" stroke-width="1.8"/>
+              <path d="M1000 184 H1016 M1008 176 V192" stroke="white" stroke-width="1.8"/>
               <path class="flow-line flow-orange" pathLength="1000" d="M0 128 C55 128 45 140 75 140 H185 C265 140 270 170 326 184 C420 184 420 125 600 125 H695 C760 125 745 184 800 184 C860 184 845 88 918 88 L1008 184 H1200"/>
               <path class="flow-line flow-green" pathLength="1000" d="M0 224 C55 224 45 215 75 215 H210 C270 215 270 198 326 184 C420 184 390 278 600 278 H760 C795 278 760 184 800 184 C860 184 845 280 918 280 L1008 184 H1200"/>
               <path class="flow-line flow-blue" pathLength="1000" d="M1110 224 C1110 350 326 350 326 242"/>
@@ -86,11 +83,11 @@
           <svg class="landscape-mobile" viewBox="0 0 360 660" role="img" aria-labelledby="mobile-landscape-title mobile-landscape-desc">
             <title id="mobile-landscape-title">Context, memory, and agents</title>
             <desc id="mobile-landscape-desc">Three related research directions, arranged vertically: sparse attention for long-context inference, hierarchical memory for storage and retrieval, and capability-driven evolution of agent memory.</desc>
-            <defs><pattern id="mobile-context" width="24" height="24" patternUnits="userSpaceOnUse"><rect x="3" y="3" width="14" height="14" rx="2" fill="#0f1726" stroke="rgba(125,211,252,0.28)" stroke-width=".7"/></pattern></defs>
+            <defs><pattern id="mobile-context" width="24" height="24" patternUnits="userSpaceOnUse" x="36" y="78"><rect class="context-cell" x="3" y="3" width="14" height="14" rx="2"/></pattern></defs>
             <text class="landscape-mobile-title" x="16" y="30">Long-context inference</text>
             <text class="landscape-mobile-label" x="16" y="56">Sparse access</text>
             <rect x="36" y="78" width="144" height="96" fill="url(#mobile-context)"/>
-            <g class="selected-cells"><rect x="51" y="99" width="14" height="14" rx="2"/><rect x="123" y="123" width="14" height="14" rx="2"/></g>
+            <g class="selected-cells"><rect x="63" y="105" width="14" height="14" rx="2"/><rect x="135" y="129" width="14" height="14" rx="2"/></g>
             <g class="landscape-traces"><path d="M180 96 C210 96 205 124 240 124 M180 148 C210 148 205 124 240 124 M270 124 H318 C342 124 342 285 270 285 H180 V302"/></g>
             <rect class="query-gate" x="240" y="104" width="30" height="40" rx="2"/>
             <text class="landscape-mobile-title" x="16" y="250">Hierarchical memory</text>
@@ -108,25 +105,24 @@
           </svg>
         </div>
         <div class="figure-footer">
-          <figcaption id="landscape-caption">A conceptual view of my research: making context accessible, memory scalable, and agents more capable.</figcaption>
+          <figcaption id="landscape-caption">Three views of memory: selecting tokens, placing data across devices, and learning from past actions.</figcaption>
           <button class="motion-toggle" type="button" aria-controls="landscape-visual" aria-pressed="false" hidden>Pause animations</button>
         </div>
       </figure>
+      <p><strong>Long-context inference.</strong> We use vector retrieval to identify relevant tokens in <a href="publications.html#paper-retrieval">RetrievalAttention</a> and adapt index resolution to token diversity in <a href="publications.html#paper-scale">SCALE</a>. <a href="RetroInfer_page/RetroInfer.html">RetroInfer</a> and <a href="publications.html#paper-spin">SPIN</a> address the cost of moving those tokens&rsquo; keys and values between CPU and GPU memory.</p>
+      <p><strong>Agent memory and execution.</strong> <a href="publications.html#paper-mage">MAGE</a> lets agents revisit earlier decisions by tracking execution as a tree. <a href="publications.html#paper-prismem">PrisMem</a> improves memory programs through feedback on individual capabilities. <a href="publications.html#paper-dualspec">DualSpec</a> reduces latency by running speculative tool calls while agents reason.</p>
     </section>
 
-    <section class="section page-width" aria-label="Research interests">
-      <div class="research-directions reading-width">
-        <p><strong>Systems for AI.</strong> Designing memory, storage, and retrieval architectures for long-context LLM inference and long-horizon agents&mdash;spanning sparse attention, hierarchical vector storage, and self-evolving agent memory.</p>
-        <p><strong>AI for Systems.</strong> Rethinking how we conduct systems research and build complex systems with AI, with a central focus on automating and semi-automating the systems research and development workflow through recursive self-improvement (RSI). Key directions include distilling expert knowledge into agent harnesses, building reliable and fast runtimes to accelerate RSI loops, and organizing complex experimental findings to support human decision-making.</p>
-      </div>
+    <section class="direction" id="ai-for-systems" aria-labelledby="ai-title">
+      <h2 id="ai-title">AI for Systems</h2>
+      <p>Rethinking how we conduct systems research and build complex systems with AI, with a central focus on automating and semi-automating the systems research and development workflow through recursive self-improvement (RSI). Key directions include distilling expert knowledge into agent harnesses, building reliable and fast runtimes to accelerate RSI loops, and organizing complex experimental findings to support human decision-making.</p>
     </section>
-
   </main>
-  <footer class="site-footer page-width">
-    <div class="footer-content reading-width">
-      <div><p class="footer-title">Baotong Lu</p><p class="footer-affiliation">Microsoft Research Asia</p><a href="mailto:baotonglu@microsoft.com">baotonglu@microsoft.com <span aria-hidden="true">&#8599;</span></a></div>
-      <div class="footer-meta"><a href="https://scholar.google.com/citations?user=qLj942EAAAAJ&amp;hl=en">Google Scholar &#8599;</a><a href="https://github.com/baotonglu">GitHub &#8599;</a><a href="#main">Back to top &#8593;</a></div>
-    </div>
+  <footer>
+    <a href="index.html">Baotong Lu</a>
+    <a href="https://scholar.google.com/citations?user=qLj942EAAAAJ&amp;hl=en">Google Scholar</a>
+    <a href="https://github.com/baotonglu">GitHub</a>
+    <a href="#main">Back to top <span aria-hidden="true">&#8593;</span></a>
   </footer>
 </body>
 </html>

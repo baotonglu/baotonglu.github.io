@@ -3,8 +3,8 @@
   const stage = document.getElementById("pub-galaxy-stage");
   if (!canvas || !stage) return;
 
+  const map = document.querySelector(".pub-galaxy-shell");
   const ctx = canvas.getContext("2d");
-  if (!ctx) return;
 
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
@@ -24,10 +24,11 @@
   const WORLD_H = 520;
 
   const CLUSTERS = {
-    agent:  { name: "AGENTIC AI & MEMORY", cx: 235, cy: 155, rx: 145, ry: 95 },
-    llm:    { name: "LONG-CONTEXT LLM",    cx: 545, cy: 160, rx: 155, ry: 95 },
-    vector: { name: "VECTOR & ML SYSTEMS", cx: 765, cy: 365, rx: 175, ry: 105 },
-    db:     { name: "DATABASE & MEMORY",   cx: 270, cy: 375, rx: 185, ry: 100 },
+    agent:   { name: "Agents & memory", short: "Agents", cx: 235, cy: 155 },
+    llm:     { name: "Long-context LLMs", short: "LLMs", cx: 545, cy: 160 },
+    systems: { name: "AI for Systems", short: "AI for Systems", cx: 837, cy: 155 },
+    vector:  { name: "Vector & ML systems", short: "ML systems", cx: 765, cy: 365 },
+    db:      { name: "Databases & memory", short: "Databases", cx: 270, cy: 375 },
   };
 
   // Hand-tuned star positions within each cluster for crisp constellation geometry
@@ -41,6 +42,8 @@
     retroinfer:{ x: 548, y: 182 },
     retrieval: { x: 465, y: 142 },
     scale:     { x: 654, y: 190 },
+    // AI for Systems
+    aces:      { x: 837, y: 155 },
     // Vector & ML Systems
     aker:      { x: 675, y: 325 },
     rdma:      { x: 785, y: 318 },
@@ -78,7 +81,7 @@
 
   // Parse publications directly from the DOM list
   const items = Array.from(document.querySelectorAll(".publication-list li[data-id]"));
-  const nodes = items.map((el, idx) => {
+  const nodes = items.map((el) => {
     const id = el.dataset.id;
     const pos = POSITIONS[id] || { x: 500, y: 260 };
     const link = el.querySelector("h3 a");
@@ -101,23 +104,10 @@
       note: notes,
       x: pos.x,
       y: pos.y,
-      phase: idx * 0.85,
     };
   });
 
   const nodeMap = new Map(nodes.map((n) => [n.id, n]));
-
-  // Ambient background stars in world coordinates
-  const fieldStars = Array.from({ length: 70 }, (_, i) => {
-    const s1 = Math.sin(i * 127.1 + 311.7) * 43758.5453;
-    const s2 = Math.sin(i * 269.5 + 183.3) * 43758.5453;
-    return {
-      x: (s1 - Math.floor(s1)) * WORLD_W,
-      y: (s2 - Math.floor(s2)) * WORLD_H,
-      r: 0.65 + (i % 3) * 0.25,
-      phase: i * 0.7,
-    };
-  });
 
   // Camera state (pan/zoom in world coordinates)
   let width = 1000;
@@ -133,6 +123,7 @@
   let rafId = 0;
 
   const baseScale = () => Math.min(width / WORLD_W, height / WORLD_H) * 0.96;
+  const topicZoom = () => Math.min(2.4, Math.max(1.65, 0.82 / baseScale()));
 
   const worldToScreen = (wx, wy) => {
     const s = baseScale() * cam.zoom;
@@ -174,7 +165,7 @@
     if (!inspector || !node) return;
     selectedId = node.id;
     inspVenue.className = `pub-venue venue-${node.venueKey}`;
-    inspVenue.innerHTML = `<span class="venue-dot" aria-hidden="true"></span>${node.venueText}`;
+    inspVenue.textContent = node.venueText;
     inspTitle.textContent = node.title;
     inspAuthors.textContent = node.authors;
     if (node.note) {
@@ -202,9 +193,7 @@
         setTopic("all");
       }
       node.el.scrollIntoView({ behavior: reducedMotion.matches ? "auto" : "smooth", block: "center" });
-      node.el.classList.remove("is-flash");
-      void node.el.offsetWidth;
-      node.el.classList.add("is-flash");
+      node.el.querySelector("h3 a").focus({ preventScroll: true });
     });
   }
 
@@ -214,11 +203,11 @@
   const groupHeadings = Array.from(document.querySelectorAll(".publication-heading[data-group]"));
 
   const setTopic = (topic) => {
+    hideInspector();
     activeTopic = topic;
     filterButtons.forEach((btn) => {
       const active = btn.dataset.topic === topic;
-      btn.classList.toggle("is-active", active);
-      btn.setAttribute("aria-selected", String(active));
+      btn.setAttribute("aria-pressed", String(active));
     });
 
     // Focus camera on cluster or reset to full galaxy
@@ -229,7 +218,7 @@
     } else if (CLUSTERS[topic]) {
       targetCam.x = CLUSTERS[topic].cx;
       targetCam.y = CLUSTERS[topic].cy;
-      targetCam.zoom = 1.65;
+      targetCam.zoom = topicZoom();
     }
 
     // Filter publication list below
@@ -250,16 +239,20 @@
   filterButtons.forEach((btn) => {
     btn.addEventListener("click", () => setTopic(btn.dataset.topic || "all"));
   });
+  document.getElementById("paper-count").textContent = `(${items.length})`;
+  document.querySelector(".topic-filters").hidden = false;
+  if (!ctx) return;
+  map.hidden = false;
 
   // Zoom controls
-  const clampZoom = (z) => Math.max(0.75, Math.min(2.6, z));
+  const clampZoom = (z) => Math.max(0.75, Math.min(4, z));
   const zoomInBtn = document.getElementById("galaxy-zoom-in");
   const zoomOutBtn = document.getElementById("galaxy-zoom-out");
   const resetBtn = document.getElementById("galaxy-reset");
 
   if (zoomInBtn) zoomInBtn.addEventListener("click", () => { targetCam.zoom = clampZoom(targetCam.zoom * 1.25); });
   if (zoomOutBtn) zoomOutBtn.addEventListener("click", () => { targetCam.zoom = clampZoom(targetCam.zoom / 1.25); });
-  if (resetBtn) resetBtn.addEventListener("click", () => { setTopic("all"); hideInspector(); });
+  if (resetBtn) resetBtn.addEventListener("click", () => setTopic("all"));
 
   // Pointer hit test
   const hitNode = (sx, sy) => {
@@ -340,7 +333,7 @@
   }, { passive: false });
 
   // Render loop
-  const draw = (t) => {
+  const draw = () => {
     const ease = reducedMotion.matches ? 1 : 0.12;
     cam.x += (targetCam.x - cam.x) * ease;
     cam.y += (targetCam.y - cam.y) * ease;
@@ -348,44 +341,25 @@
 
     ctx.clearRect(0, 0, width, height);
 
-    // 1. Subtle background stars
-    for (const s of fieldStars) {
-      const p = worldToScreen(s.x, s.y);
-      if (p.x < -10 || p.x > width + 10 || p.y < -10 || p.y > height + 10) continue;
-      const a = reducedMotion.matches ? 0.16 : 0.11 + 0.08 * Math.sin(t * 0.0012 + s.phase);
-      ctx.fillStyle = `rgba(186, 230, 253, ${a.toFixed(3)})`;
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, s.r, 0, Math.PI * 2);
-      ctx.fill();
-    }
-
-    // 2. Soft topic nebulae + cluster labels
+    // Topic labels
     const s = baseScale() * cam.zoom;
     for (const [key, cl] of Object.entries(CLUSTERS)) {
       const c = worldToScreen(cl.cx, cl.cy);
       const dimmed = activeTopic !== "all" && activeTopic !== key;
-      const rx = cl.rx * s;
-      const ry = cl.ry * s;
-
       ctx.save();
       ctx.globalAlpha = dimmed ? 0.22 : 1;
-      const grad = ctx.createRadialGradient(c.x, c.y, 0, c.x, c.y, Math.max(rx, ry));
-      grad.addColorStop(0, activeTopic === key ? "rgba(56, 189, 248, 0.1)" : "rgba(56, 189, 248, 0.055)");
-      grad.addColorStop(1, "rgba(7, 10, 15, 0)");
-      ctx.fillStyle = grad;
-      ctx.beginPath();
-      ctx.ellipse(c.x, c.y, rx, ry, 0, 0, Math.PI * 2);
-      ctx.fill();
-
-      // Cluster title
-      ctx.font = `500 ${Math.max(10, Math.min(12, 10.5 * Math.sqrt(cam.zoom)))}px "SFMono-Regular", Consolas, monospace`;
-      ctx.fillStyle = activeTopic === key ? "rgba(186, 230, 253, 0.92)" : "rgba(148, 163, 184, 0.56)";
+      ctx.font = '600 12px Inter, Arial, sans-serif';
+      ctx.fillStyle = "#285f86";
       ctx.textAlign = "center";
-      ctx.fillText(cl.name, c.x, c.y - ry * 0.78);
+      const label = s < 0.55 ? cl.short : cl.name;
+      const margin = ctx.measureText(label).width / 2 + 2;
+      if (c.x >= 0 && c.x <= width) {
+        ctx.fillText(label, Math.min(width - margin, Math.max(margin, c.x)), c.y - 55 * s - 16);
+      }
       ctx.restore();
     }
 
-    // 3. Constellation edges
+    // Thematic links
     for (const [aId, bId, dashed] of EDGES) {
       const a = nodeMap.get(aId);
       const b = nodeMap.get(bId);
@@ -398,11 +372,7 @@
 
       ctx.save();
       if (dashed) ctx.setLineDash([4, 5]);
-      ctx.strokeStyle = isHighlighted
-        ? "rgba(186, 230, 253, 0.78)"
-        : inTopic
-          ? "rgba(125, 211, 252, 0.22)"
-          : "rgba(148, 163, 184, 0.06)";
+      ctx.strokeStyle = isHighlighted ? "#285f86" : inTopic ? "#9cb4c4" : "#e1e6e9";
       ctx.lineWidth = isHighlighted ? 1.4 : 0.9;
       ctx.beginPath();
       ctx.moveTo(pa.x, pa.y);
@@ -411,7 +381,7 @@
       ctx.restore();
     }
 
-    // 4. Monochrome ice-blue & silver-white paper stars
+    // Paper markers
     for (const n of nodes) {
       const p = worldToScreen(n.x, n.y);
       const venueLabel = VENUE_LABEL[n.venueKey] || "Preprint";
@@ -421,63 +391,40 @@
       const isActive = isHovered || isSelected;
       const dimmed = activeTopic !== "all" && n.topic !== activeTopic && !isActive;
 
-      const breathe = reducedMotion.matches ? 0 : Math.sin(t * 0.002 + n.phase) * 0.45;
       const r = (n.award ? 5.8 : isPreprint ? 4.4 : 4.7) * Math.min(1.25, Math.sqrt(cam.zoom)) + (isActive ? 2.0 : 0);
 
       ctx.save();
       ctx.globalAlpha = dimmed ? 0.2 : 1;
 
-      // Ice-blue halo glow
-      const haloR = r * (isActive ? 4.4 : n.award ? 3.8 : 2.8) + breathe;
-      const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, haloR);
-      grad.addColorStop(0, n.award ? "rgba(224, 242, 254, 0.46)" : isPreprint ? "rgba(56, 189, 248, 0.24)" : "rgba(56, 189, 248, 0.4)");
-      grad.addColorStop(1, "rgba(7, 10, 15, 0)");
-      ctx.fillStyle = grad;
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, haloR, 0, Math.PI * 2);
-      ctx.fill();
-
-      // Award double-ring or active selection ring
+      ctx.strokeStyle = "#285f86";
       if (n.award || isActive) {
-        ctx.strokeStyle = isActive ? "#ffffff" : "rgba(224, 242, 254, 0.72)";
         ctx.lineWidth = isActive ? 1.4 : 1.05;
         ctx.beginPath();
         ctx.arc(p.x, p.y, r + 4.2, 0, Math.PI * 2);
         ctx.stroke();
       }
 
-      if (isPreprint) {
-        // Hollow ice-blue ring for preprints
-        ctx.fillStyle = "#080d15";
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.strokeStyle = isActive ? "#e0f2fe" : "#7dd3fc";
-        ctx.lineWidth = 1.6;
-        ctx.stroke();
-      } else {
-        // Solid luminous ice-blue / silver star for published papers
-        ctx.fillStyle = n.award ? "#e0f2fe" : "#38bdf8";
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
-        ctx.fill();
+      ctx.fillStyle = isPreprint ? "#fafaf8" : "#285f86";
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.lineWidth = 1.6;
+      ctx.stroke();
 
-        ctx.fillStyle = "#ffffff";
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, r * 0.42, 0, Math.PI * 2);
-        ctx.fill();
+      // Reveal detail as the markers spread out on zoom.
+      if (s < 0.62 && !isActive) {
+        ctx.restore();
+        continue;
       }
-
-      // Paper short label + venue/year
       const fontSize = Math.max(11, Math.min(13.5, 11.5 * Math.sqrt(cam.zoom)));
       ctx.font = `${isActive ? "600" : "500"} ${fontSize}px "Inter", Arial, sans-serif`;
       ctx.textAlign = "center";
-      ctx.fillStyle = isActive ? "#ffffff" : "rgba(226, 238, 250, 0.88)";
+      ctx.fillStyle = isActive ? "#285f86" : "#202629";
       ctx.fillText(n.short, p.x, p.y + r + 15);
 
       ctx.font = `400 10px "SFMono-Regular", Consolas, monospace`;
-      ctx.fillStyle = isActive ? "#7dd3fc" : "rgba(148, 163, 184, 0.68)";
-      ctx.fillText(`${venueLabel} ${n.year}`, p.x, p.y + r + 27);
+      ctx.fillStyle = "#59636a";
+      if (s >= 0.82) ctx.fillText(`${venueLabel} ${n.year}`, p.x, p.y + r + 27);
 
       ctx.restore();
     }
@@ -485,12 +432,15 @@
     rafId = requestAnimationFrame(draw);
   };
 
-  window.addEventListener("resize", resize);
-  document.addEventListener("visibilitychange", () => {
-    if (document.hidden) cancelAnimationFrame(rafId);
-    else rafId = requestAnimationFrame(draw);
-  });
-
-  resize();
-  rafId = requestAnimationFrame(draw);
+  const updateMap = () => {
+    cancelAnimationFrame(rafId);
+    if (!map.open || document.hidden) return;
+    resize();
+    if (activeTopic !== "all") targetCam.zoom = topicZoom();
+    draw();
+  };
+  map.addEventListener("toggle", updateMap);
+  window.addEventListener("resize", updateMap);
+  document.addEventListener("visibilitychange", updateMap);
+  updateMap();
 })();

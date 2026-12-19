@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Selected publications by Baotong Lu in AI systems and database management systems.">
-  <meta name="theme-color" content="#070a0f">
+  <meta name="theme-color" content="#fafaf8">
   <title>Publications | Baotong Lu</title>
   <link rel="icon" href="photos/mark.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
@@ -12,32 +12,34 @@
   <script src="js/publications.js" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header">
-    <div class="header-inner">
-      <a class="wordmark" href="index.html" aria-label="Baotong Lu, home">Baotong Lu<span class="wordmark-dot" aria-hidden="true"></span></a>
-      <nav aria-label="Main navigation">
-        <a href="research.html">Research</a>
-        <a href="publications.html" aria-current="page">Publications</a>
-        <a href="service.html">Service</a>
-      </nav>
-      <a class="header-contact" href="mailto:baotonglu@microsoft.com">Get in touch <span aria-hidden="true">&#8599;</span></a>
-    </div>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <nav aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="research.html">Research</a>
+      <a href="publications.html" aria-current="page">Publications</a>
+      <a href="service.html">Service</a>
+    </nav>
+    <a class="contact" href="mailto:baotonglu@microsoft.com">baotonglu@microsoft.com <span aria-hidden="true">&#8599;</span></a>
   </header>
 
   <main id="main">
-    <section class="section page-width" id="publications" aria-labelledby="publications-title">
-      <div class="section-heading reading-width"><h1 id="publications-title" class="page-title">Selected publications</h1><a class="section-link" href="https://scholar.google.com/citations?user=qLj942EAAAAJ&amp;hl=en">Google Scholar <span aria-hidden="true">&#8599;</span></a></div>
-
-      <div class="pub-galaxy-shell" aria-label="Interactive publication star map">
+    <div class="page-heading" id="publications">
+      <h1 id="publications-title">Selected publications</h1>
+      <a href="https://scholar.google.com/citations?user=qLj942EAAAAJ&amp;hl=en">Google Scholar <span aria-hidden="true">&#8599;</span></a>
+    </div>
+    <div class="topic-filters" role="group" aria-label="Filter by research topic" hidden>
+      <button type="button" class="topic-chip" data-topic="all" aria-pressed="true">All <span id="paper-count"></span></button>
+      <button type="button" class="topic-chip" data-topic="llm" aria-pressed="false">Long-context LLMs</button>
+      <button type="button" class="topic-chip" data-topic="agent" aria-pressed="false">Agents &amp; memory</button>
+      <button type="button" class="topic-chip" data-topic="systems" aria-pressed="false">AI for Systems</button>
+      <button type="button" class="topic-chip" data-topic="vector" aria-pressed="false">Vector &amp; ML systems</button>
+      <button type="button" class="topic-chip" data-topic="db" aria-pressed="false">Databases &amp; memory</button>
+    </div>
+    <details class="pub-galaxy-shell" hidden>
+      <summary>Explore the publication map</summary>
         <div class="pub-galaxy-toolbar">
-          <div class="topic-filters" role="tablist" aria-label="Filter by research topic">
-            <button type="button" class="topic-chip is-active" data-topic="all" role="tab" aria-selected="true">All <span class="mono">17</span></button>
-            <button type="button" class="topic-chip" data-topic="agent" role="tab" aria-selected="false">Agentic AI &amp; Memory</button>
-            <button type="button" class="topic-chip" data-topic="llm" role="tab" aria-selected="false">Long-Context LLM</button>
-            <button type="button" class="topic-chip" data-topic="vector" role="tab" aria-selected="false">Vector &amp; ML Systems</button>
-            <button type="button" class="topic-chip" data-topic="db" role="tab" aria-selected="false">Database &amp; Memory</button>
-          </div>
+          <p>Drag to pan &middot; Scroll to zoom &middot; Select a paper for details</p>
           <div class="galaxy-controls" aria-label="Map zoom controls">
             <button type="button" class="galaxy-btn" id="galaxy-zoom-in" aria-label="Zoom in" title="Zoom in">+</button>
             <button type="button" class="galaxy-btn" id="galaxy-zoom-out" aria-label="Zoom out" title="Zoom out">&minus;</button>
@@ -46,8 +48,7 @@
         </div>
 
         <div class="pub-galaxy-stage" id="pub-galaxy-stage">
-          <canvas id="pub-galaxy-canvas" role="img" aria-label="Interactive constellation map clustering 17 publications by topic and venue"></canvas>
-          <p class="galaxy-hint mono" aria-hidden="true">Drag to pan &middot; Scroll to zoom &middot; Click a star to inspect</p>
+          <canvas id="pub-galaxy-canvas" role="img" aria-label="Map of the publications listed below, grouped by topic"></canvas>
           <div class="galaxy-inspector" id="galaxy-inspector" hidden>
             <div class="inspector-top">
               <span class="pub-venue" id="inspector-venue"></span>
@@ -63,21 +64,22 @@
           </div>
         </div>
 
-        <div class="venue-legend mono" aria-label="Star map legend">
+        <div class="venue-legend" aria-label="Map legend">
           <span><i class="vdot vdot-published"></i>Published</span>
           <span><i class="vdot vdot-preprint-ring"></i>Preprint</span>
           <span><i class="vdot vdot-award"></i>Award paper</span>
         </div>
-      </div>
+    </details>
 
-      <div class="publication-content reading-width">
+    <section aria-labelledby="publications-title">
       <div class="publication-heading" data-group="ai"><h2 id="ml-papers">AI Systems</h2><p>* Students I advised</p></div>
       <ol class="publication-list" data-group="ai">
+        <li id="paper-aces" data-id="aces" data-short="ACES" data-topic="systems" data-venue="preprint" data-year="2026"><span class="pub-venue venue-preprint">Preprint 2026</span><div><h3><a href="https://arxiv.org/abs/2612.26905">ACES: Specializing Query Engines with AI Agents under Assumption Contracts</a></h3><p>Chenyang Zhang*, <strong>Baotong Lu</strong>, Ruize Tang, Tianzheng Wang, Chen Xu, Qi Chen, Jing Liu</p></div></li>
         <li id="paper-prismem" data-id="prismem" data-short="PrisMem" data-topic="agent" data-venue="iclr" data-year="2027"><span class="pub-venue venue-iclr"><span class="venue-dot" aria-hidden="true"></span>ICLR 2027</span><div><h3><a href="https://arxiv.org/abs/2610.06361">Capability-Driven Self-Evolution of Agent Memory</a></h3><p>Yaoqi Chen, Yuru Feng, Qianxi Zhang, <strong>Baotong Lu</strong>, Jianan Lu, Zhirui Wang, Shusen Xu, Zewen Jin, Zengzhong Li, Cheng Li, Qi Chen</p></div></li>
         <li id="paper-scale" data-id="scale" data-short="SCALE" data-topic="llm" data-venue="iclr" data-year="2027"><span class="pub-venue venue-iclr"><span class="venue-dot" aria-hidden="true"></span>ICLR 2027</span><div><h3><a href="https://arxiv.org/abs/2612.09048">Not All Tokens Deserve Equal Resolution: Score-Adaptive Indexing for Sparse Attention in Long-Context LLMs</a></h3><p>Yanlin Qi, Jingze Shi, Sijie Dong, <strong>Baotong Lu</strong>, Guang Liu, Botao Peng, Themis Palpanas</p></div></li>
         <li id="paper-dualspec" data-id="dualspec" data-short="DualSpec" data-topic="agent" data-venue="iclr" data-year="2027"><span class="pub-venue venue-iclr"><span class="venue-dot" aria-hidden="true"></span>ICLR 2027</span><div><h3><a href="https://arxiv.org/pdf/2603.07416">DualSpec: Accelerating Deep Research Agents via Dual-Process Action Speculation</a></h3><p>Shuzhang Zhong*, <strong>Baotong Lu</strong>, Qi Chen, Chuanjie Liu, Fan Yang, Meng Li</p></div></li>
         <li id="paper-mage" data-id="mage" data-short="MAGE" data-topic="agent" data-venue="emnlp" data-year="2026"><span class="pub-venue venue-emnlp"><span class="venue-dot" aria-hidden="true"></span>EMNLP 2026</span><div><h3><a href="https://arxiv.org/abs/2606.06090">Beyond Semantic Organization: Memory as Execution State Management for Long-Horizon Agents</a></h3><p>Yaoqi Chen, Haibin Lai, Yuru Feng, Chuyu Han, Qianxi Zhang, <strong>Baotong Lu</strong>, Menghao Li, Xinjiang Wang, Zewen Jin, Hao Wu, Cheng Li, Qi Chen</p></div></li>
-        <li id="paper-spin" data-id="spin" data-short="SPIN" data-topic="llm" data-venue="preprint" data-year="2026"><span class="pub-venue venue-preprint"><span class="venue-dot" aria-hidden="true"></span>PREPRINT</span><div><h3><a href="https://arxiv.org/abs/2604.26837">Unifying Sparse Attention with Hierarchical Memory for Scalable Long-Context LLM Serving</a></h3><p>Zihan Zhao*, <strong>Baotong Lu</strong>, Shengjie Lin*, Yizou Chen, Jing Liu, Yanqi Zhang, Ziming Miao, Ming-Chang Yang, Haiying Shen, Qi Chen, Fan Yang</p></div></li>
+        <li id="paper-spin" data-id="spin" data-short="SPIN" data-topic="llm" data-venue="preprint" data-year="2026"><span class="pub-venue venue-preprint">Preprint 2026</span><div><h3><a href="https://arxiv.org/abs/2604.26837">Unifying Sparse Attention with Hierarchical Memory for Scalable Long-Context LLM Serving</a></h3><p>Zihan Zhao*, <strong>Baotong Lu</strong>, Shengjie Lin*, Yizou Chen, Jing Liu, Yanqi Zhang, Ziming Miao, Ming-Chang Yang, Haiying Shen, Qi Chen, Fan Yang</p></div></li>
         <li id="paper-retroinfer" data-id="retroinfer" data-short="RetroInfer" data-topic="llm" data-venue="vldb" data-year="2026"><span class="pub-venue venue-vldb"><span class="venue-dot" aria-hidden="true"></span>VLDB 2026</span><div><h3><a href="https://arxiv.org/pdf/2505.02922">RetroInfer: A Vector-Storage Engine for Scalable Long-Context LLM Inference</a></h3><p>Yaoqi Chen*, Jinkai Zhang*, <strong>Baotong Lu</strong>, Qianxi Zhang, Chengruidong Zhang, Jingjia Luo*, Di Liu, Huiqiang Jiang, Qi Chen, Jing Liu, Bailu Ding, Xiao Yan, Jiawei Jiang, Chen Chen, Mingxing Zhang, Yuqing Yang, Fan Yang, Mao Yang</p></div></li>
         <li id="paper-aker" data-id="aker" data-short="Aker" data-topic="vector" data-venue="vldb" data-year="2026"><span class="pub-venue venue-vldb"><span class="venue-dot" aria-hidden="true"></span>VLDB 2026</span><div><h3><a href="https://www.vldb.org/pvldb/vol19/p2727-oh.pdf">Aker: Density-Aware Approximate Caching for Vector Search</a></h3><p>Sukjoon Oh*, Minki Kang, Dohyun Kim, <strong>Baotong Lu</strong>, Jing Liu, Qianxi Zhang, Qi Chen, Youjip Won</p></div></li>
         <li id="paper-rdma" data-id="rdma" data-short="RDMA-ANNS" data-topic="vector" data-venue="sigmod" data-year="2026"><span class="pub-venue venue-sigmod"><span class="venue-dot" aria-hidden="true"></span>SIGMOD 2026</span><div><h3><a href="https://arxiv.org/pdf/2507.06653">Towards Efficient and Scalable Distributed Vector Search with RDMA</a></h3><p>Xiangyu Zhi, Meng Chen*, Xiao Yan, <strong>Baotong Lu</strong>, Hui Li, Qianxi Zhang, Qi Chen, James Cheng</p></div></li>
@@ -94,14 +96,13 @@
         <li id="paper-pmhash" data-id="pmhash" data-short="PM-Hash" data-topic="db" data-venue="sigmod" data-year="2021"><span class="pub-venue venue-sigmod"><span class="venue-dot" aria-hidden="true"></span>SIGMOD RECORD 2021</span><div><h3><a href="https://sigmodrecord.org/?smd_process_download=1&amp;download_id=7286">Scaling Dynamic Hash Tables on Real Persistent Memory</a></h3><p><strong>Baotong Lu</strong>, Xiangpeng Hao, Tianzheng Wang, Eric Lo</p><p class="pub-note">Volume 50, Issue 1 &middot; <a href="https://sigmodrecord.org/publications/sigmodRecord/2103/pdfs/21_tp-sdh-ross.pdf">Technical Perspective</a> from <a href="http://www.cs.columbia.edu/~kar/">Prof. Ken Ross</a></p></div></li>
         <li id="paper-dash" data-id="dash" data-short="Dash" data-topic="db" data-venue="vldb" data-year="2020" data-award="1"><span class="pub-venue venue-vldb"><span class="venue-dot" aria-hidden="true"></span>VLDB 2020</span><div><h3><a href="http://www.vldb.org/pvldb/vol13/p1147-lu.pdf">Dash: Scalable Hashing on Persistent Memory</a></h3><p><strong>Baotong Lu</strong>, Xiangpeng Hao, Tianzheng Wang, Eric Lo</p><p class="pub-note"><a href="https://github.com/baotonglu/dash">Code &#8599;</a> &middot; <a href="http://nvmw.ucsd.edu/nvmw2021-program/nvmw2021-data/nvmw2021-paper21-final_version_your_extended_abstract.pdf">Abstract at NVMW 2021 &#8599;</a></p><p class="pub-note"><span class="award-tag">2021 ACM SIGMOD Research Highlight Award</span></p><p class="pub-note"><a href="https://dragonflydb.io/">DragonflyDB</a>'s <a href="https://github.com/dragonflydb/dragonfly">core hash table structure</a> is based on Dash.</p></div></li>
       </ol>
-      </div>
     </section>
   </main>
-  <footer class="site-footer page-width">
-    <div class="footer-content reading-width">
-      <div><p class="footer-title">Baotong Lu</p><p class="footer-affiliation">Microsoft Research Asia</p><a href="mailto:baotonglu@microsoft.com">baotonglu@microsoft.com <span aria-hidden="true">&#8599;</span></a></div>
-      <div class="footer-meta"><a href="https://scholar.google.com/citations?user=qLj942EAAAAJ&amp;hl=en">Google Scholar &#8599;</a><a href="https://github.com/baotonglu">GitHub &#8599;</a><a href="#main">Back to top &#8593;</a></div>
-    </div>
+  <footer>
+    <a href="index.html">Baotong Lu</a>
+    <a href="https://scholar.google.com/citations?user=qLj942EAAAAJ&amp;hl=en">Google Scholar</a>
+    <a href="https://github.com/baotonglu">GitHub</a>
+    <a href="#main">Back to top <span aria-hidden="true">&#8593;</span></a>
   </footer>
 </body>
 </html>

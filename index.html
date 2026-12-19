@@ -3,94 +3,139 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Baotong Lu, Senior Researcher at Microsoft Research Asia. Research in AI for Systems and Systems for AI, efficient LLM inference, agentic AI, and database systems.">
-  <meta name="theme-color" content="#070a0f">
-  <title>Baotong Lu | AI &amp; Systems</title>
+  <meta name="description" content="Baotong Lu, Senior Researcher at Microsoft Research Asia. Long-context inference, agent memory, and AI for systems research.">
+  <meta name="theme-color" content="#fafaf8">
+  <title>Baotong Lu | Microsoft Research Asia</title>
   <link rel="icon" href="photos/mark.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/home.css">
-  <script src="js/home.js" defer></script>
 </head>
-<body class="home-page">
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header">
-    <div class="header-inner">
-      <a class="wordmark" href="index.html" aria-label="Baotong Lu, home" aria-current="page">Baotong Lu<span class="wordmark-dot" aria-hidden="true"></span></a>
-      <nav aria-label="Main navigation">
-        <a href="research.html">Research</a>
-        <a href="publications.html">Publications</a>
-        <a href="service.html">Service</a>
-      </nav>
-      <a class="header-contact" href="mailto:baotonglu@microsoft.com">Get in touch <span aria-hidden="true">&#8599;</span></a>
-    </div>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <nav aria-label="Main navigation">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="research.html">Research</a>
+      <a href="publications.html">Publications</a>
+      <a href="service.html">Service</a>
+    </nav>
+    <a class="contact" href="mailto:baotonglu@microsoft.com">baotonglu@microsoft.com <span aria-hidden="true">&#8599;</span></a>
   </header>
 
   <main id="main">
-    <section class="hero hero-home" id="home" aria-labelledby="hero-title">
-      <canvas class="hero-canvas" id="hero-canvas" aria-hidden="true"></canvas>
-      <div class="page-width hero-layout">
-        <div class="hero-copy">
-          <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span>Research at the intersection of AI and systems</p>
-          <h1 id="hero-title">Baotong Lu</h1>
-          <p class="hero-focus">AI for Systems. Systems for AI.</p>
-          <p class="hero-role">Senior Researcher at Microsoft Research Asia</p>
-          <p class="hero-intro">I explore how advances in systems can enable better AI, and how advances in AI can reshape the way we build and operate systems.</p>
-          <div class="hero-links">
-            <a class="link-chip" href="https://scholar.google.com/citations?user=qLj942EAAAAJ&amp;hl=en">Google Scholar <span aria-hidden="true">&#8599;</span></a>
-            <a class="link-chip" href="https://github.com/baotonglu">GitHub <span aria-hidden="true">&#8599;</span></a>
-            <a class="link-chip" href="mailto:baotonglu@microsoft.com">Work email <span aria-hidden="true">&#8599;</span></a>
-            <a class="link-chip" href="mailto:lubaotong22@gmail.com">Personal email <span aria-hidden="true">&#8599;</span></a>
-          </div>
-          <aside class="intern-note">
-            <div class="intern-header">
-              <span class="intern-badge"><span class="pulse-dot" aria-hidden="true"></span>OPEN</span>
-              <strong>Research internships</strong>
-            </div>
-            <p><span class="intern-highlight">I am seeking research interns interested in AI and systems.</span> <a href="mailto:baotonglu@microsoft.com">Get in touch by email <span aria-hidden="true">&#8599;</span></a></p>
-          </aside>
-        </div>
-        <figure class="hero-portrait">
-          <div class="portrait-frame">
-            <img src="photos/portrait.jpg" alt="Portrait of Baotong Lu" width="260" height="318">
-          </div>
-          <figcaption class="portrait-meta mono">
-            <span>MSRA · Systems &amp; Networking</span>
-          </figcaption>
-        </figure>
+    <section class="profile" id="home" aria-labelledby="name">
+      <div>
+        <h1 id="name">Baotong Lu</h1>
+        <p class="affiliation">Senior Researcher at <a href="https://www.microsoft.com/en-us/research/lab/microsoft-research-asia/">Microsoft Research Asia</a></p>
+      </div>
+      <img src="photos/portrait.jpg" width="240" height="274" alt="Baotong Lu">
+      <div class="introduction">
+        <p><strong><a href="research.html#systems-for-ai">Systems for AI.</a></strong> I build memory and retrieval systems for long-context language models and long-horizon agents.</p>
+        <p><strong><a href="research.html#ai-for-systems">AI for Systems.</a></strong> I study how AI agents can change the way we conduct systems research and build complex systems.</p>
+        <ul class="links" aria-label="Profiles and contact">
+          <li><a href="https://scholar.google.com/citations?user=qLj942EAAAAJ&amp;hl=en">Google Scholar</a></li>
+          <li><a href="https://github.com/baotonglu">GitHub</a></li>
+          <li><a href="mailto:baotonglu@microsoft.com">Work email</a></li>
+          <li><a href="mailto:lubaotong22@gmail.com">Personal email</a></li>
+        </ul>
       </div>
     </section>
 
-    <section class="section page-width about-section" id="about" aria-labelledby="about-title">
-      <div class="section-heading reading-width"><h2 id="about-title">About</h2></div>
-      <div class="about-grid reading-width">
-        <div class="about-copy">
-          <p>I am a Senior Researcher in the <a href="https://www.microsoft.com/en-us/research/group/systems-and-networking-research-group-asia/">Systems and Networking Research Group</a> at <a href="https://www.microsoft.com/en-us/research/lab/microsoft-research-asia/">Microsoft Research Asia</a>.</p>
-          <p>I received my PhD from The Chinese University of Hong Kong in 2023 and visited Simon Fraser University in 2019 and 2023. My research spans machine learning systems and database management systems, with a focus on emerging applications and hardware.</p>
-          <p>I received the <strong>2021 ACM SIGMOD Research Highlight Award</strong>. <a href="http://www.vldb.org/pvldb/vol13/p1147-lu.pdf">Dash</a> and <a href="https://arxiv.org/pdf/2105.00683">APEX</a> were also selected among the <a href="https://www.paperdigest.org/2024/10/most-influential-arxiv-databases-papers-2024-10/">Most Influential ArXiv (Databases) Papers</a> (top 30 per year).</p>
-          <ol class="bio-timeline" aria-label="Academic background">
-            <li><span class="mono">2019 / 2023</span><strong>Simon Fraser University</strong><span>Research visits</span></li>
-            <li><span class="mono">2023</span><strong>The Chinese University of Hong Kong</strong><span>PhD</span></li>
-            <li><span class="mono">Now</span><strong>Microsoft Research Asia</strong><span>Senior Researcher</span></li>
-          </ol>
-        </div>
+    <section aria-labelledby="work">
+      <div class="heading">
+        <h2 id="work">Selected work</h2>
+        <a href="research.html">Research <span aria-hidden="true">&#8599;</span></a>
+      </div>
+      <div class="projects">
+        <article>
+          <svg viewBox="0 0 280 116" aria-hidden="true">
+            <defs>
+              <pattern id="tokens" width="12" height="12" x="20" y="66" patternUnits="userSpaceOnUse">
+                <rect x="1" y="1" width="8" height="8" rx="1"/>
+              </pattern>
+            </defs>
+            <rect x="20" y="66" width="240" height="36" fill="url(#tokens)" stroke="none"/>
+            <path class="trace" d="M139 21C139 48 49 32 49 70M139 21C139 50 109 42 109 82M139 21C139 48 169 32 169 70M139 21C139 51 229 21 229 94"/>
+            <circle class="wash" cx="139" cy="20" r="8"/>
+            <path class="solid" d="M45 66h8v8h-8zM105 78h8v8h-8zM165 66h8v8h-8zM225 90h8v8h-8z"/>
+          </svg>
+          <h3><a href="RetroInfer_page/RetroInfer.html">RetroInfer</a> <small>VLDB 2026</small></h3>
+          <p>We treat the KV cache as a vector store, retrieving the most relevant keys for each new token.</p>
+        </article>
+        <article>
+          <svg viewBox="0 0 280 116" aria-hidden="true">
+            <defs>
+              <g id="entry">
+                <rect width="38" height="48" rx="2" fill="var(--paper)"/>
+                <path d="M8 11h22M8 19h17M8 27h22M8 35h13"/>
+              </g>
+            </defs>
+            <use href="#entry" x="47" y="23"/>
+            <use href="#entry" x="55" y="31"/>
+            <use href="#entry" x="63" y="39"/>
+            <path class="trace" d="M71 58h17M71 66h22M101 58h68m-6-5 6 5-6 5"/>
+            <path class="trace" d="M85 22C115-2 191 6 197 33M197 83C191 110 115 118 85 94m0 7v-7l7-1" stroke-dasharray="3 4"/>
+            <path class="wash" d="M170 43q15-8 30 0 15-8 30 0v38q-15-8-30 0-15-8-30 0z"/>
+            <path class="trace" d="M200 43v38m-23-30q8-3 16 0m-16 8q8-3 16 0m-16 8q8-3 16 0m14-16q8-3 16 0m-16 8q8-3 16 0m-16 8q5-2 11-1"/>
+            <path class="solid" d="M210 38v16l4-4 4 4V38z"/>
+          </svg>
+          <h3><a href="https://arxiv.org/abs/2610.06361">PrisMem</a> <small>ICLR 2027</small></h3>
+          <p>We use feedback on individual skills to refine how an agent stores and recalls past experiences.</p>
+        </article>
+        <article>
+          <svg viewBox="0 0 280 116" aria-hidden="true">
+            <path d="M95 35C109 4 174 4 190 28m-8-1 8 1-1-8M189 88c-16 24-81 24-95-3m-1 8 1-8 8 1" stroke-dasharray="3 4"/>
+            <path class="wash" d="M40 26h35l12 12v52H40z"/>
+            <path class="trace" d="M75 26v12h12M48 47l3 3 5-6m-8 17 3 3 5-6m-8 17 3 3 5-6"/>
+            <path class="trace" d="M62 47h16M62 61h16M62 75h10M88 58h32m40 0h32l-6-5m6 5-6 5"/>
+            <rect class="wash" x="120" y="44" width="40" height="28" rx="9"/>
+            <path class="trace" d="M140 44v-7m-8 18v6m16-6v6"/>
+            <circle class="solid" cx="140" cy="35" r="2"/>
+            <rect x="198" y="34" width="48" height="48" rx="3"/>
+            <path d="M198 44h48"/>
+            <path class="trace" d="M214 56l-7 7 7 7m16-14 7 7-7 7m-11 2 6-18"/>
+            <circle class="wash" cx="244" cy="82" r="11"/>
+            <path class="trace" d="M239 82l4 4 6-8"/>
+          </svg>
+          <h3><a href="https://arxiv.org/abs/2612.26905">ACES</a> <small>Preprint 2026</small></h3>
+          <p>We specify and check which assumptions agents can use to optimize a query engine.</p>
+        </article>
       </div>
     </section>
 
-    <section class="section page-width awards-section" aria-labelledby="awards-title">
-      <div class="section-heading reading-width"><h2 id="awards-title">Selected awards</h2></div>
-      <dl class="awards-list reading-width">
-        <div><dt>Best Paper Award, ENLSP Workshop @ NeurIPS</dt><dd>2024</dd></div>
-        <div><dt>ACM SIGMOD Research Highlight Award</dt><dd>2021</dd></div>
-        <div><dt>Mitacs Globalink Research Award</dt><dd>2022</dd></div>
-        <div><dt>China National Scholarship</dt><dd>2015, 2017</dd></div>
+    <section aria-labelledby="recent">
+      <div class="heading">
+        <h2 id="recent">Recent papers</h2>
+        <a href="publications.html">All publications <span aria-hidden="true">&#8599;</span></a>
+      </div>
+      <dl>
+        <div><dt>Preprint 2026</dt><dd><a href="publications.html#paper-aces">ACES: Specializing Query Engines with AI Agents under Assumption Contracts</a></dd></div>
+        <div><dt>ICLR 2027</dt><dd><a href="publications.html#paper-prismem">Capability-Driven Self-Evolution of Agent Memory</a></dd></div>
+        <div><dt>ICLR 2027</dt><dd><a href="publications.html#paper-scale">Not All Tokens Deserve Equal Resolution: Score-Adaptive Indexing for Sparse Attention in Long-Context LLMs</a></dd></div>
+        <div><dt>ICLR 2027</dt><dd><a href="publications.html#paper-dualspec">DualSpec: Accelerating Deep Research Agents via Dual-Process Action Speculation</a></dd></div>
+        <div><dt>EMNLP 2026</dt><dd><a href="publications.html#paper-mage">Beyond Semantic Organization: Memory as Execution State Management for Long-Horizon Agents</a></dd></div>
       </dl>
     </section>
+
+    <section class="bio" aria-labelledby="about">
+      <h2 id="about">About me</h2>
+      <p>I work in the <a href="https://www.microsoft.com/en-us/research/group/systems-and-networking-research-group-asia/">Systems and Networking Research Group</a> at Microsoft Research Asia. I received my PhD from The Chinese University of Hong Kong in 2023 and visited Simon Fraser University in 2019 and 2023.</p>
+      <p><strong>Research internships.</strong> I welcome <a href="mailto:baotonglu@microsoft.com">emails from prospective interns</a> interested in AI and systems.</p>
+      <details>
+        <summary id="awards-title">Selected awards</summary>
+        <dl>
+          <div><dt>2024</dt><dd>Best Paper Award, ENLSP Workshop @ NeurIPS</dd></div>
+          <div><dt>2022</dt><dd>Mitacs Globalink Research Award</dd></div>
+          <div><dt>2021</dt><dd>ACM SIGMOD Research Highlight Award</dd></div>
+          <div><dt>2015, 2017</dt><dd>China National Scholarship</dd></div>
+        </dl>
+        <p><a href="publications.html#paper-dash">Dash</a> and <a href="publications.html#paper-apex">APEX</a> were among the top 30 <a href="https://www.paperdigest.org/2024/10/most-influential-arxiv-databases-papers-2024-10/">Most Influential ArXiv (Databases) Papers</a> in their respective years.</p>
+      </details>
+    </section>
   </main>
-  <footer class="site-footer page-width">
-    <div class="footer-content reading-width">
-      <div><p class="footer-title">Baotong Lu</p><p class="footer-affiliation">Microsoft Research Asia</p><a href="mailto:baotonglu@microsoft.com">baotonglu@microsoft.com <span aria-hidden="true">&#8599;</span></a><p><a href="mailto:lubaotong22@gmail.com">lubaotong22@gmail.com <span aria-hidden="true">&#8599;</span></a></p></div>
-      <div class="footer-meta"><a href="https://scholar.google.com/citations?user=qLj942EAAAAJ&amp;hl=en">Google Scholar &#8599;</a><a href="https://github.com/baotonglu">GitHub &#8599;</a><a href="#main">Back to top &#8593;</a></div>
-    </div>
+  <footer>
+    <a href="mailto:baotonglu@microsoft.com">baotonglu@microsoft.com</a>
+    <a href="#main">Back to top <span aria-hidden="true">&#8593;</span></a>
   </footer>
 </body>
 </html>
