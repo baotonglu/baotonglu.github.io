@@ -8,7 +8,8 @@ Systems for AI. No build step or external runtime dependencies are required.
 - `index.html`: introduction, profile links, research internships, biography,
   academic background, and awards.
 - `research.html`: research directions and landscape illustration.
-- `publications.html`: selected publications.
+- `publications.html`: selected publications grouped into AI for Systems (ACES
+  only), AI & Systems for AI, and Database Management Systems, in that order.
 - `service.html`: academic service.
 - `css/home.css`: editorial layout, responsive reading widths, and the research
   landscape animation.
