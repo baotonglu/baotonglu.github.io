@@ -13,7 +13,7 @@ Systems for AI. No build step or external runtime dependencies are required.
 - `service.html`: academic service.
 - `css/home.css`: editorial layout, responsive reading widths, and the research
   landscape animation.
-- `js/home.js`: the optional animation pause/resume control.
+- `js/home.js`: pause/resume controls for the looping Selected work and research animations.
 - `photos/`: portrait and favicon.
 - `fonts/`: self-hosted Inter variable font and its SIL Open Font License.
   Source: https://github.com/rsms/inter.
@@ -27,9 +27,8 @@ remain independent.
 
 Open `index.html` in a browser, or serve this directory with any static HTTP
 server. All homepage content and navigation work without JavaScript. Animations
-respect the system's reduced-motion preference and can also be paused using the
-control below the diagram on `research.html`. Without JavaScript, the diagram is
-static.
+respect the system's reduced-motion preference and can be paused in Selected
+work or below the research diagram. Without JavaScript, the diagrams are static.
 
 Typography is defined by the reading, detail, and metadata size variables in
 `css/home.css`. Keep narrative copy at 18-20px and publication authors and other

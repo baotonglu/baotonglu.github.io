@@ -116,6 +116,38 @@ strong { font-weight: 600; }
 .selected-cells, .memory-active, .agent-program { fill: var(--blue); }
 .flow-line { fill: none; stroke: var(--blue); stroke-width: 2.4; stroke-dasharray: 18 982; }
 @keyframes research-flow { to { stroke-dashoffset: -1000; } }
+@keyframes project-draw {
+  0%, 100% { stroke-dashoffset: 1; opacity: 0; }
+  22%, 86% { stroke-dashoffset: 0; opacity: 1; }
+  99% { stroke-dashoffset: 0; opacity: 0; }
+}
+@keyframes project-pulse {
+  0%, 18%, 100% { transform: scale(1); }
+  8% { transform: scale(1.35); }
+}
+@keyframes project-feedback {
+  to { stroke-dashoffset: -42; }
+}
+.heading .motion-toggle { margin-left: auto; font-size: 14px; color: var(--muted); }
+@media screen and (prefers-reduced-motion: no-preference) {
+  .motion-ready .projects article { --phase: 0s; }
+  .motion-ready .projects article:nth-child(2) { --phase: -3s; }
+  .motion-ready .projects article:nth-child(3) { --phase: -1.5s; }
+  .motion-ready .projects :is(.draw, .pulse, .feedback) {
+    animation: project-draw 4.5s var(--phase) ease-in-out infinite;
+  }
+  .motion-ready .projects .draw {
+    stroke-dasharray: 1;
+  }
+  .motion-ready .projects .pulse {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation-name: project-pulse;
+  }
+  .motion-ready .projects .result { animation-delay: calc(var(--phase) + .85s); }
+  .motion-ready .projects .feedback { animation: project-feedback 4.5s linear infinite; }
+  .motion-paused .projects :is(.draw, .pulse, .feedback) { animation-play-state: paused; }
+}
 @media (prefers-reduced-motion: no-preference) {
   .motion-ready .flow-line { animation: research-flow 15s linear infinite; }
   .motion-ready .flow-green { animation-delay: -5s; }

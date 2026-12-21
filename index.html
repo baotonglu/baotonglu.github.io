@@ -9,6 +9,7 @@
   <link rel="icon" href="photos/mark.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/home.css">
+  <script src="js/home.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -44,9 +45,10 @@
     <section aria-labelledby="work">
       <div class="heading">
         <h2 id="work">Selected work</h2>
+        <button class="motion-toggle" type="button" aria-controls="work-diagrams" aria-pressed="false" hidden>Pause animations</button>
         <a href="research.html">Research <span aria-hidden="true">&#8599;</span></a>
       </div>
-      <div class="projects">
+      <div class="projects" id="work-diagrams">
         <article>
           <svg viewBox="0 0 280 116" aria-hidden="true">
             <defs>
@@ -55,12 +57,22 @@
               </pattern>
             </defs>
             <rect x="20" y="66" width="240" height="36" fill="url(#tokens)" stroke="none"/>
-            <path class="trace" d="M139 21C139 48 49 32 49 70M139 21C139 50 109 42 109 82M139 21C139 48 169 32 169 70M139 21C139 51 229 21 229 94"/>
-            <circle class="wash" cx="139" cy="20" r="8"/>
-            <path class="solid" d="M45 66h8v8h-8zM105 78h8v8h-8zM165 66h8v8h-8zM225 90h8v8h-8z"/>
+            <g class="trace">
+              <path class="draw" pathLength="1" d="M139 21C139 48 49 32 49 70"/>
+              <path class="draw" pathLength="1" d="M139 21C139 50 109 42 109 82"/>
+              <path class="draw" pathLength="1" d="M139 21C139 48 169 32 169 70"/>
+              <path class="draw" pathLength="1" d="M139 21C139 51 229 21 229 94"/>
+            </g>
+            <circle class="wash pulse" cx="139" cy="20" r="8"/>
+            <g class="solid">
+              <path class="pulse result" d="M45 66h8v8h-8z"/>
+              <path class="pulse result" d="M105 78h8v8h-8z"/>
+              <path class="pulse result" d="M165 66h8v8h-8z"/>
+              <path class="pulse result" d="M225 90h8v8h-8z"/>
+            </g>
           </svg>
           <h3><a href="RetroInfer_page/RetroInfer.html">RetroInfer</a> <small>VLDB 2026</small></h3>
-          <p>We treat the KV cache as a vector store, retrieving the most relevant keys for each new token.</p>
+          <p>Treat the KV cache as a vector store to retrieve the most relevant KVs for each new token.</p>
         </article>
         <article>
           <svg viewBox="0 0 280 116" aria-hidden="true">
@@ -73,32 +85,33 @@
             <use href="#entry" x="47" y="23"/>
             <use href="#entry" x="55" y="31"/>
             <use href="#entry" x="63" y="39"/>
-            <path class="trace" d="M71 58h17M71 66h22M101 58h68m-6-5 6 5-6 5"/>
-            <path class="trace" d="M85 22C115-2 191 6 197 33M197 83C191 110 115 118 85 94m0 7v-7l7-1" stroke-dasharray="3 4"/>
+            <path class="trace" d="M71 58h17M71 66h22"/>
+            <path class="trace draw" pathLength="1" d="M101 58h68m-6-5 6 5-6 5"/>
+            <path class="trace feedback" d="M85 22C115-2 191 6 197 33M197 83C191 110 115 118 85 94m0 7v-7l7-1" stroke-dasharray="3 4"/>
             <path class="wash" d="M170 43q15-8 30 0 15-8 30 0v38q-15-8-30 0-15-8-30 0z"/>
             <path class="trace" d="M200 43v38m-23-30q8-3 16 0m-16 8q8-3 16 0m-16 8q8-3 16 0m14-16q8-3 16 0m-16 8q8-3 16 0m-16 8q5-2 11-1"/>
-            <path class="solid" d="M210 38v16l4-4 4 4V38z"/>
+            <path class="solid pulse result" d="M210 38v16l4-4 4 4V38z"/>
           </svg>
           <h3><a href="https://arxiv.org/abs/2610.06361">PrisMem</a> <small>ICLR 2027</small></h3>
-          <p>We use feedback on individual skills to refine how an agent stores and recalls past experiences.</p>
+          <p>Use feedback on individual skills to refine how an agent stores and recalls past experiences.</p>
         </article>
         <article>
           <svg viewBox="0 0 280 116" aria-hidden="true">
-            <path d="M95 35C109 4 174 4 190 28m-8-1 8 1-1-8M189 88c-16 24-81 24-95-3m-1 8 1-8 8 1" stroke-dasharray="3 4"/>
+            <path class="feedback" d="M95 35C109 4 174 4 190 28m-8-1 8 1-1-8M189 88c-16 24-81 24-95-3m-1 8 1-8 8 1" stroke-dasharray="3 4"/>
             <path class="wash" d="M40 26h35l12 12v52H40z"/>
             <path class="trace" d="M75 26v12h12M48 47l3 3 5-6m-8 17 3 3 5-6m-8 17 3 3 5-6"/>
             <path class="trace" d="M62 47h16M62 61h16M62 75h10M88 58h32m40 0h32l-6-5m6 5-6 5"/>
             <rect class="wash" x="120" y="44" width="40" height="28" rx="9"/>
             <path class="trace" d="M140 44v-7m-8 18v6m16-6v6"/>
-            <circle class="solid" cx="140" cy="35" r="2"/>
+            <circle class="solid pulse" cx="140" cy="35" r="2"/>
             <rect x="198" y="34" width="48" height="48" rx="3"/>
             <path d="M198 44h48"/>
-            <path class="trace" d="M214 56l-7 7 7 7m16-14 7 7-7 7m-11 2 6-18"/>
-            <circle class="wash" cx="244" cy="82" r="11"/>
-            <path class="trace" d="M239 82l4 4 6-8"/>
+            <path class="trace draw" pathLength="1" d="M214 56l-7 7 7 7m16-14 7 7-7 7m-11 2 6-18"/>
+            <circle class="wash pulse result" cx="244" cy="82" r="11"/>
+            <path class="trace draw result" pathLength="1" d="M239 82l4 4 6-8"/>
           </svg>
           <h3><a href="https://arxiv.org/abs/2612.26905">ACES</a> <small>Preprint 2026</small></h3>
-          <p>We specify and check which assumptions agents can use to optimize a query engine.</p>
+          <p>Specify and check which assumptions agents can use to optimize a query engine.</p>
         </article>
       </div>
     </section>
