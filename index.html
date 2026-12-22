@@ -31,13 +31,14 @@
       </div>
       <img src="photos/portrait.jpg" width="240" height="274" alt="Baotong Lu">
       <div class="introduction">
-        <p><strong><a href="research.html#systems-for-ai">Systems for AI.</a></strong> Build memory and retrieval systems for long-context language models and long-horizon agents.</p>
-        <p><strong><a href="research.html#ai-for-systems">AI for Systems.</a></strong> Explore how AI agents can reshape systems research and the development of complex systems.</p>
-        <ul class="links" aria-label="Profiles and contact">
+        <p><strong><a href="research.html#systems-for-ai">Systems for AI.</a></strong> How can we scale intelligence without proportionally scaling its cost?</p>
+        <p><strong><a href="research.html#ai-for-systems">AI for Systems.</a></strong> What would computer systems look like if the cost of building and evolving software approached zero?</p>
+        <ul class="links" aria-label="Profiles, contact and internships">
           <li><a href="https://scholar.google.com/citations?user=qLj942EAAAAJ&amp;hl=en">Google Scholar</a></li>
           <li><a href="https://github.com/baotonglu">GitHub</a></li>
           <li><a href="mailto:baotonglu@microsoft.com">Work email</a></li>
           <li><a href="mailto:lubaotong22@gmail.com">Personal email</a></li>
+          <li><a href="#internships">Research internships <span aria-hidden="true">&#8595;</span></a></li>
         </ul>
       </div>
     </section>
@@ -72,7 +73,7 @@
             </g>
           </svg>
           <h3><a href="RetroInfer_page/RetroInfer.html">RetroInfer</a> <small>VLDB 2026</small></h3>
-          <p>Treat the KV cache as a vector store to retrieve the most relevant KVs for each new token.</p>
+          <p><strong>Turn long-context attention into a retrieval problem.</strong> Use vector search to retrieve the most relevant KVs for each token without scanning the entire cache.</p>
         </article>
         <article>
           <svg viewBox="0 0 280 116" aria-hidden="true">
@@ -93,7 +94,7 @@
             <path class="solid pulse result" d="M210 38v16l4-4 4 4V38z"/>
           </svg>
           <h3><a href="https://arxiv.org/abs/2610.06361">PrisMem</a> <small>ICLR 2027</small></h3>
-          <p>Use feedback on individual skills to refine how an agent stores and recalls past experiences.</p>
+          <p><strong>Improve agent memory one capability at a time.</strong> Preserve and combine gains that an overall score can hide.</p>
         </article>
         <article>
           <svg viewBox="0 0 280 116" aria-hidden="true">
@@ -111,19 +112,22 @@
             <path class="trace draw result" pathLength="1" d="M239 82l4 4 6-8"/>
           </svg>
           <h3><a href="https://arxiv.org/abs/2612.26905">ACES</a> <small>Preprint 2026</small></h3>
-          <p>Specify and check which assumptions agents can use to optimize a query engine.</p>
+          <p><strong>Make assumptions part of the specification.</strong> Check whether AI agents assume too much or exploit too little when specializing query engines.</p>
         </article>
       </div>
     </section>
 
+    <section class="practice" aria-labelledby="practice">
+      <h2 id="practice">Research in practice</h2>
+      <p><a href="publications.html#paper-dash">Dash</a> was designed for persistent memory. <a href="https://www.dragonflydb.io/blog/from-dict-to-dashtable-how-dragonfly-cuts-memory-overhead-by-40">Dragonfly</a> adapted the design to grow its in-memory hash table one segment at a time.</p>
+    </section>
+
     <section aria-labelledby="recent">
       <div class="heading">
-        <h2 id="recent">Recent papers</h2>
+        <h2 id="recent">Other recent papers</h2>
         <a href="publications.html">All publications <span aria-hidden="true">&#8599;</span></a>
       </div>
       <dl>
-        <div><dt>Preprint 2026</dt><dd><a href="publications.html#paper-aces">ACES: Specializing Query Engines with AI Agents under Assumption Contracts</a></dd></div>
-        <div><dt>ICLR 2027</dt><dd><a href="publications.html#paper-prismem">Capability-Driven Self-Evolution of Agent Memory</a></dd></div>
         <div><dt>ICLR 2027</dt><dd><a href="publications.html#paper-scale">Not All Tokens Deserve Equal Resolution: Score-Adaptive Indexing for Sparse Attention in Long-Context LLMs</a></dd></div>
         <div><dt>ICLR 2027</dt><dd><a href="publications.html#paper-dualspec">DualSpec: Accelerating Deep Research Agents via Dual-Process Action Speculation</a></dd></div>
         <div><dt>EMNLP 2026</dt><dd><a href="publications.html#paper-mage">Beyond Semantic Organization: Memory as Execution State Management for Long-Horizon Agents</a></dd></div>
@@ -133,7 +137,7 @@
     <section class="bio" aria-labelledby="about">
       <h2 id="about">About me</h2>
       <p>I work in the <a href="https://www.microsoft.com/en-us/research/group/systems-and-networking-research-group-asia/">Systems and Networking Research Group</a> at Microsoft Research Asia. I received my PhD from The Chinese University of Hong Kong in 2023 and visited Simon Fraser University in 2019 and 2023.</p>
-      <p><strong>Research internships.</strong> I welcome <a href="mailto:baotonglu@microsoft.com">emails from prospective interns</a> interested in AI and systems.</p>
+      <p id="internships"><strong>Research internships.</strong> I welcome <a href="mailto:baotonglu@microsoft.com">emails from prospective interns</a> interested in AI and systems.</p>
       <details>
         <summary id="awards-title">Selected awards</summary>
         <dl>

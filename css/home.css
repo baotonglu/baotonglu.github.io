@@ -71,11 +71,15 @@ footer a:first-child { margin-right: auto; }
   object-position: right;
 }
 .affiliation { margin-top: 8px; }
+.introduction p { text-wrap: balance; }
 .introduction p + p { margin-top: 14px; }
 .introduction strong a { color: inherit; }
 .introduction strong a:hover { color: var(--blue); }
 .links { display: flex; flex-wrap: wrap; gap: 6px 18px; list-style: none; padding: 0; margin-top: 22px; font-size: 16px; }
-.links li + li::before { content: "\00b7"; color: var(--muted); margin-right: 18px; }
+@media (min-width: 1100px) {
+  .links { column-gap: 12px; }
+  .links li + li::before { content: "\00b7"; color: var(--muted); margin-right: 12px; }
+}
 
 .projects { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5%; }
 .projects svg {
@@ -95,6 +99,8 @@ footer a:first-child { margin-right: auto; }
 small, dt { font: 500 14px/1.6 Inter, Arial, sans-serif; color: var(--muted); letter-spacing: .01em; }
 small { margin-left: 6px; white-space: nowrap; }
 article p { font-size: 16px; line-height: 1.55; margin-top: 9px; }
+.projects strong { display: block; text-wrap: balance; margin-bottom: 5px; }
+.practice { display: grid; grid-template-columns: minmax(30%, max-content) 1fr; align-items: baseline; gap: 12px 5%; padding-block: 26px; }
 dl { display: grid; gap: 18px; }
 dl div { display: grid; grid-template-columns: 140px 1fr; align-items: baseline; }
 dd a { color: var(--ink); }
@@ -102,20 +108,14 @@ dd a:hover { color: var(--blue); }
 .bio p { max-width: 76ch; margin-top: 18px; }
 strong { font-weight: 600; }
 
-.direction > :not(figure) { max-width: 46rem; margin-inline: auto; }
-.direction p { margin-top: 16px; }
-.direction figure { margin: 36px auto; }
-.landscape-stages { display: grid; grid-template-columns: repeat(3, 1fr); text-align: center; font-size: 16px; font-weight: 500; }
-.landscape-stages span { display: block; font-size: 14px; font-weight: 400; color: var(--muted); }
-.landscape-desktop { display: block; width: 100%; }
-.landscape-mobile { display: none; }
-.landscape-mobile-title { fill: var(--ink); font: 22px var(--serif); }
-.landscape-mobile-label { fill: var(--muted); font-size: 16px; }
-.landscape-traces, .context-cell { fill: none; stroke: #96adbd; stroke-width: 1.2; }
-.query-gate, .memory-tiers, .landscape-specialists { fill: #deedf6; stroke: var(--blue); stroke-width: 1.4; }
-.selected-cells, .memory-active, .agent-program { fill: var(--blue); }
-.flow-line { fill: none; stroke: var(--blue); stroke-width: 2.4; stroke-dasharray: 18 982; }
-@keyframes research-flow { to { stroke-dashoffset: -1000; } }
+.philosophy { flex-basis: 100%; order: 1; font: clamp(1.1rem, 2.3vw, 1.35rem)/1.45 var(--serif); }
+.philosophy span { display: inline-block; }
+.direction > * { max-width: 46rem; margin-inline: auto; }
+.direction .question { margin-top: 8px; font: italic 1.3rem/1.4 var(--serif); text-wrap: balance; }
+.direction h3 { margin-top: 26px; font: 600 1.05rem/1.4 Inter, Arial, sans-serif; letter-spacing: -.01em; }
+.direction p { margin-top: 12px; }
+.direction h3 + p { margin-top: 6px; }
+
 @keyframes project-draw {
   0%, 100% { stroke-dashoffset: 1; opacity: 0; }
   22%, 86% { stroke-dashoffset: 0; opacity: 1; }
@@ -148,13 +148,6 @@ strong { font-weight: 600; }
   .motion-ready .projects .feedback { animation: project-feedback 4.5s linear infinite; }
   .motion-paused .projects :is(.draw, .pulse, .feedback) { animation-play-state: paused; }
 }
-@media (prefers-reduced-motion: no-preference) {
-  .motion-ready .flow-line { animation: research-flow 15s linear infinite; }
-  .motion-ready .flow-green { animation-delay: -5s; }
-  .motion-ready .flow-blue { animation-delay: -10s; }
-  .motion-paused .flow-line { animation-play-state: paused; }
-}
-.figure-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-size: 14px; color: var(--muted); }
 
 .topic-filters { display: flex; flex-wrap: wrap; gap: 10px 26px; font-size: 16px; }
 .topic-chip { color: var(--muted); padding: 3px 0; }
@@ -201,7 +194,7 @@ strong { font-weight: 600; }
   scroll-margin-top: 24px;
   break-inside: avoid;
 }
-.publication-list li:target { box-shadow: -12px 0 var(--paper), -14px 0 var(--blue); }
+.publication-list li:target, #internships:target { box-shadow: -12px 0 var(--paper), -14px 0 var(--blue); }
 .pub-venue { padding-right: 16px; }
 .publication-list h3 { font: 550 18px/1.5 Inter, Arial, sans-serif; letter-spacing: -.012em; }
 .publication-list h3 a { color: inherit; }
@@ -220,6 +213,7 @@ strong { font-weight: 600; }
   .profile > div:first-child { align-self: center; }
   .introduction { grid-column: 1 / -1; }
   .projects { grid-template-columns: 1fr; gap: 32px; }
+  .practice { grid-template-columns: 1fr; }
   article { display: grid; grid-template-columns: 32% 1fr; column-gap: 5%; }
   article svg { grid-row: span 2; align-self: center; }
   .projects svg { margin: 0 auto; }
@@ -232,9 +226,7 @@ strong { font-weight: 600; }
   .pub-galaxy-toolbar p { display: none; }
   .galaxy-controls { margin-left: auto; }
   .page-heading h1 { width: 100%; }
-  .landscape-stages, .landscape-desktop { display: none; }
-  .landscape-mobile { display: block; width: min(100%, 360px); margin: auto; }
-  .figure-footer { justify-content: center; text-align: center; }
+  .philosophy { order: 0; }
 }
 
 @media (max-width: 600px) {
@@ -247,7 +239,7 @@ strong { font-weight: 600; }
   .affiliation { font-size: 15px; line-height: 1.5; }
   .affiliation a { display: block; }
   .links { display: grid; grid-template-columns: 1fr 1fr; }
-  .links li + li::before { content: none; }
+  .links li:last-child { grid-column: 1 / -1; }
   .heading { gap: 8px; }
   article { display: block; }
   .projects svg { max-width: 240px; margin-bottom: 14px; }
@@ -257,7 +249,6 @@ strong { font-weight: 600; }
   .publication-list li { display: block; padding: 14px 0; }
   .pub-venue { display: block; margin-bottom: 4px; }
   .publication-heading h2 { width: 100%; }
-  .direction figure { margin: 16px auto 28px; }
   .venue-legend { gap: 12px; font-size: 13px; }
   footer { gap: 12px 18px; }
 }
@@ -265,5 +256,4 @@ strong { font-weight: 600; }
 @media print {
   header, footer, .skip, .topic-filters, .pub-galaxy-shell, .motion-toggle { display: none; }
   body { padding: 0; }
-  .flow-line { animation: none !important; }
 }
