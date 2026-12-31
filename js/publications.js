@@ -43,7 +43,7 @@
     retrieval: { x: 465, y: 142 },
     scale:     { x: 654, y: 190 },
     // AI for Systems
-    aces:      { x: 837, y: 155 },
+    horos:     { x: 837, y: 155 },
     // Vector & ML Systems
     aker:      { x: 675, y: 325 },
     rdma:      { x: 785, y: 318 },

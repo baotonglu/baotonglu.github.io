@@ -11,7 +11,7 @@ Systems for AI. No build step or external runtime dependencies are required.
   adopter's account, and omit featured projects from Other recent papers.
 - `research.html`: research philosophy, two research questions, and a
   From research to practice section. Keep the questions in sync with `index.html`.
-- `publications.html`: selected publications grouped into AI for Systems (ACES
+- `publications.html`: selected publications grouped into AI for Systems (Horos
   only), AI & Systems for AI, and Database Management Systems, in that order.
 - `service.html`: academic service.
 - `css/home.css`: editorial layout, responsive reading widths, and Selected work animations.
